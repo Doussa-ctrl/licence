@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Manage Brands</title>
+</head>
+
+<body>
+    <a href="/products">Manage Products</a>
+    <h2>Manage Brands</h2>
+
+    <!-- Add Brand Form -->
+    <h3>Add Brand</h3>
+    <form action="/catalogmanager/dashboard" method="post">
+        <input type="text" name="name" placeholder="Brandname" required>
+        
+         <select name="sexName">
+    <option th:each="sex : ${sexList}"
+            th:value="${sex.name}"
+            th:text="${sex.name}">
+    </option>
+  </select>
+        <button type="submit">Confirm</button>
+    </form>
+
+    <hr>
+
+    <!-- Users List -->
+    <table>
+        <thead>
+            <tr>
+                <th>BrandName</th>
+                <th>SexName</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="brand : ${brands}">
+                <td th:text="${brand.name}"></td>
+                <td th:text="${brand.sexName.name}"></td>
+              
+                <td>
+                    <form th:action="@{'/catalogmanager/dashboard/' + ${brand.id}}" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>

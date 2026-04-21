@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Manage Users</title>
+</head>
+
+<body>
+    <h2>Manage Users</h2>
+
+    <!-- Add User Form -->
+    <h3>Add User</h3>
+    <form action="/users" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="phoneNumber" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="role" required>
+            <option value="Delivery">Delivery</option>
+            <option value="Marketing Manager">Marketing Manager</option>
+            <option value="Catalog Manager">Catalog Manager</option>
+        </select>
+        <button type="submit">Confirm</button>
+    </form>
+
+    <hr>
+
+<form action="/users/filter" method="get">
+    <select name="role">
+        
+        <option value="Delivery">Delivery</option>
+        <option value="Marketing Manager">Marketing Manager</option>
+        <option value="Catalog Manager">Catalog Manager</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+
+    <!-- Users List -->
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Role</th>
+                
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.phoneNumber}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.role}"></td>
+                <td>
+                    <form th:action="@{'/users/' + ${user.id}}" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+
+</html>

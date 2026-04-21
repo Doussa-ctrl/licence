@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Products With Image</h2>
+
+<a th:href="@{/marketingmanager/dashboard}">
+    <button type="button">Back</button>
+</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th>img details</th>
+    <th>Catalog img</th>
+    <th>3D file</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="product : ${products}">
+
+    <td th:text="${product.id}"></td>
+    <td th:text="${product.name}"></td>
+    <td th:text="${product.price}"></td>
+    <td th:text="${product.stock}"></td>
+
+    <td><img th:src="@{${product.img}}" width="100"/></td>
+    <td><img th:src="@{${product.imgcata}}" width="100"/></td>
+
+    <td>
+        <a th:href="@{${product.file3D}}" target="_blank">View 3D</a>
+    </td>
+
+    <td>
+      <form th:action="@{'/marketing/delete/' + ${product.id}}" method="get">
+    <button type="submit" onclick="return confirm('Delete this product?')">
+        Delete
+    </button>
+</form>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Products Without Image</h2>
+
+<a th:href="@{/marketing/products/with-image}">
+    <button type="button">View Completed Products</button>
+</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th>Upload</th>
+</tr>
+
+<tr th:each="product : ${products}">
+
+    <td th:text="${product.id}"></td>
+    <td th:text="${product.name}"></td>
+    <td th:text="${product.price}"></td>
+    <td th:text="${product.stock}"></td>
+
+    <td>
+        <form th:action="@{/marketingmanager/dashboard/add-media}" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" name="id" th:value="${product.id}" />
+
+            <input type="file" name="img" required /><br>
+            <input type="file" name="imgcata" required /><br>
+            <input type="file" name="file3D" required /><br>
+
+            <button type="submit">Upload</button>
+
+        </form>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
