@@ -1,17 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Profile</title>
 </head>
 <body>
-<a href="/reviews">Reviews</a>
+
+
 <a href="/cart">Cart</a>
 <a href="/wishlist">Wishlist</a>
 <a href="/orders">Orders</a>
 <a href="/catalog">Catalog</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a>
+<p class="price">
+<h2 th:text="${product.name}"></h2>
+ 
+   
+<h2>👤 My Profile</h2>
+
+<!-- صورة البروفايل -->
+<img th:src="${user.imageUrl != null ? user.imageUrl : '/images/default.png'}"
+     width="120"
+     height="120"
+     style="border-radius:50%; object-fit:cover;">
+
+<br><br>
+
+<p><b>Name:</b> <span th:text="${user.username}"></span></p>
+<p><b>Email:</b> <span th:text="${user.email}"></span></p>
+<p><b>PhoneNumber:</b><span th:text="${user.phoneNumber}"></span></p>
+<h3>📷 Change Profile Picture</h3>
+
+<form th:action="@{/profile/upload}" method="post" enctype="multipart/form-data">
+
+    <input type="file" name="file" required>
+
+    <button type="submit">Upload</button>
+
+</form>
+<h3>🔐 Change Password</h3>
+
+<form th:action="@{/profile/change-password}" method="post">
+
+    <input type="password" name="oldPassword" placeholder="Old password" required>
+    <br><br>
+
+    <input type="password" name="newPassword" placeholder="New password" required>
+    <br><br>
+   
+    <button type="submit">Change Password</button>
+
+</form>
 </body>
 </html>

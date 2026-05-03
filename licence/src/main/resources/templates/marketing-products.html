@@ -15,6 +15,7 @@
     <th>Name</th>
     <th>Price</th>
     <th>Stock</th>
+   
     <th>Upload</th>
 </tr>
 
@@ -30,10 +31,10 @@
 
             <input type="hidden" name="id" th:value="${product.id}" />
 
-            <input type="file" name="img" required /><br>
-            <input type="file" name="imgcata" required /><br>
-            <input type="file" name="file3D" required /><br>
-
+          <label >Details img :<input type="file" name="img" required /></label><br>
+           <label>Catalog img :<input type="file" name="imgcata" required /></label><br>
+         <label> File3D : <input type="file" name="file3D" required /></label> <br>
+<textarea name="description" placeholder="Enter product description" required></textarea><br>
             <button type="submit">Upload</button>
 
         </form>

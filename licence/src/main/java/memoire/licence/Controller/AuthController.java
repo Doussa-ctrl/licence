@@ -17,12 +17,12 @@ public class AuthController {
     @Autowired
     private UserService service;
 
-    @GetMapping("/login")
+    @GetMapping("/lorem_management")
     public String loginPage() {
-        return "login";
+        return "login_managers";
     }
 
-    @PostMapping("/login")
+    @PostMapping("/lorem_management")
     public String login(@RequestParam String username,
                         @RequestParam String password,
                         HttpSession session) {
@@ -30,7 +30,7 @@ public class AuthController {
         User user = service.login(username, password);
 
         if (user == null) {
-            return "login";
+            return "login_managers";
         }
 
         session.setAttribute("user", user);
@@ -48,10 +48,10 @@ public class AuthController {
                 return "redirect:/catalogmanager/dashboard";
 
             case "Delivery":
-                return "redirect:/delivery/dashboard";
+                return "redirect:/delivery/orders";
 
             default:
-                return "login";
+                return "redirect:/lorem_management";
         }
     }
 }

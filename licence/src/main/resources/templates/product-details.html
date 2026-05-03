@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>Product Details</title>
 
-    <!-- model viewer -->
+    <!-- Model Viewer -->
     <script type="module"
         src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
     </script>
@@ -13,20 +13,8 @@
     <style>
         body {
             font-family: Arial;
-            padding: 20px;
             text-align: center;
-        }
-
-        .top-section {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .info {
-            text-align: left;
-            max-width: 300px;
+            padding: 20px;
         }
 
         .price {
@@ -34,77 +22,68 @@
             font-size: 20px;
         }
 
-        img {
-            border: 1px solid #ddd;
-            padding: 5px;
-        }
-
         .viewer {
-            margin-top: 40px;
+            margin-top: 30px;
         }
+ @media (min-width: 768px) {
+            #arBtn {
+                display: none;
+            }
+        }
+       
+        
     </style>
 </head>
 
 <body>
+<a href="/profile">Profile</a>
+<a href="/cart">Cart</a>
+<a href="/wishlist">Wishlist</a>
+<a href="/orders">Orders</a>
+<a href="/catalog">Catalog</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+<p class="price">
+<h2 th:text="${product.name}"></h2>
+ 
+    Price: <span th:text="${product.price}"></span>
+</p>
 
-<!-- 🔵 القسم العلوي -->
-<div class="top-section">
+<p th:text="${product.description}"></p>
 
-    <!-- 🟢 المعلومات (على اليسار) -->
-    <div class="info">
-        <h2 th:text="${product.name}"></h2>
+<!-- 🟦 صورة -->
+<img th:if="${product.img != null}"
+     th:src="@{${product.img}}"
+     width="250">
 
-        <p class="price">
-            Price: <span th:text="${product.price}"></span>
-        </p>
-
-        <p th:text="${product.description}"></p>
-    </div>
-
-    <!-- 🔵 الصورة (في الوسط) -->
-    <div>
-        <img th:if="${product.img != null}"
-             th:src="@{${product.img}}"
-             width="300">
-    </div>
-
-</div>
-
-<!-- 🟣 3D تحت -->
+<!-- 🟣 3D + AR -->
 <div class="viewer">
 
-    <model-viewer 
-        th:if="${product.file3D != null}"
+    <model-viewer
         th:src="@{${product.file3D}}"
-        auto-rotate 
+        ar
+        ar-modes="scene-viewer webxr quick-look"
+        auto-rotate
         camera-controls
-        style="width:500px; height:400px;">
+        style="width:400px; height:400px;">
+
+        <!-- 📱 زر AR -->
+        <button slot="ar-button" id="arBtn" style="
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        ">
+            👁 View in AR
+        </button>
+
     </model-viewer>
-
+<a th:href="@{'/reviews/product/' + ${product.id}}">
+    <button>⭐ View Reviews</button>
+</a>
 </div>
-<model-viewer 
-    th:src="@{${product.file3D}}"
 
-    ar
-    ar-modes="scene-viewer webxr quick-look"
-
-    auto-rotate 
-    camera-controls
-
-    style="width:500px; height:400px;">
-
-    <!-- 🔘 زر AR -->
-    <button slot="ar-button" style="
-        padding:10px 20px;
-        background:green;
-        color:white;
-        border:none;
-        border-radius:8px;
-        cursor:pointer;
-    ">
-        👁 عرض في الواقع (AR)
-    </button>
-
-</model-viewer>
 </body>
 </html>

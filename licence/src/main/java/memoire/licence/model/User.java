@@ -80,4 +80,27 @@ public class User {
     public void setRole(String role) {
         this.role = role;
     }
+    private String imageUrl;
+
+
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+    private boolean available;
+
+
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
 }

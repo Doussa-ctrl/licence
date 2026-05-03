@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Reviews</title>
+</head>
+<body>
+
+<h2>Product Reviews 🛠️</h2>
+
+<a href="/marketing/products/with-image">⬅ Back</a>
+
+<table border="1">
+
+<tr>
+    <th>User</th>
+    <th>Comment</th>
+    <th>Rating</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="r : ${reviews}">
+<td><img th:src="${r.user.imageUrl != null ? r.user.imageUrl : '/images/default.png'}"
+             width="40"
+             height="40"
+             style="border-radius:50%; vertical-align:middle;"></td>
+ 
+    <td th:text="${r.user.username}"></td>
+    <td th:text="${r.comment}"></td>
+    <td th:text="${r.rating}"></td>
+
+    <td>
+        <form th:action="@{'/marketing/reviews/delete/' + ${r.id}}" method="post">
+            <button type="submit">🗑 Delete</button>
+        </form>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

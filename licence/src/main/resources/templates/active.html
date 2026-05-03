@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Active Orders</title>
+</head>
+<body>
+
+<h2>🟠 Active Orders (In Delivery)</h2>
+
+<a href="/admin/orders/pending">Pending</a>
+<a href="/admin/orders/delivered">Delivered</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Delivery</th>
+    <th>Status</th>
+</tr>
+
+<tr th:each="o : ${orders}">
+
+    <td th:text="${o.id}"></td>
+    <td th:text="${o.fullName}"></td>
+    <td th:text="${o.delivery.username}"></td>
+    <td th:text="${o.status}"></td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

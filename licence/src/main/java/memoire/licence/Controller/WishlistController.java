@@ -18,7 +18,7 @@ public class WishlistController {
 
     @Autowired
     private WishlistService wishlistService;
-
+//Add to Wishlist
   @PostMapping("/add-to-wishlist")
 public String add(@RequestParam Long productId,
                   @RequestParam(required = false) String sex,
@@ -27,40 +27,42 @@ public String add(@RequestParam Long productId,
 
     User user = (User) session.getAttribute("user");
 
-    if (user == null) {
-        return "redirect:/logincustomer";
-    }
-
+   
+if (user == null || !"Customer".equals(user.getRole())) {
+   session.setAttribute("redirectAfterLogin",
+                "/catalog?sex=" + sex + "&brandId=" + brandId);
+    return "redirect:/logincustomer";
+}
     wishlistService.addToWishlist(user, productId);
 
-    // ✅ نرجعو بنفس الفيلتر
+   
     return "redirect:/catalog?sex=" + sex + "&brandId=" + brandId;
 }
-
+// Wishlist Page
    @GetMapping("/wishlist")
 public String wishlist(Model model, HttpSession session) {
 
     User user = (User) session.getAttribute("user");
 
-    if (user == null) {
-        session.setAttribute("redirectAfterLogin", "/wishlist"); // ✅ الحل هنا
-        return "redirect:/logincustomer";
-    }
-
+  if (user == null || !"Customer".equals(user.getRole())) {
+    session.setAttribute("redirectAfterLogin", "/wishlist");
+    return "redirect:/logincustomer";
+}
     model.addAttribute("wishlist", wishlistService.getWishlist(user));
 
     return "wishlist";
 }
-
+ // Remove from Wishlist 
     @PostMapping("/remove-from-wishlist")
 public String remove(@RequestParam Long productId, HttpSession session) {
 
     User user = (User) session.getAttribute("user");
-
-    if (user == null) {
-        return "redirect:/logincustomer";
-    }
-
+if (user == null || !"Customer".equals(user.getRole())) {
+   session.setAttribute("redirectAfterLogin",
+                "/wishlist");
+    return "redirect:/logincustomer";
+}
+   
     wishlistService.remove(user, productId);
 
     return "redirect:/wishlist";

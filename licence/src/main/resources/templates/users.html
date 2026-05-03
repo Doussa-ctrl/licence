@@ -7,8 +7,9 @@
 </head>
 
 <body>
+   
     <h2>Manage Users</h2>
-
+<a href="/admin/dashboard">back</a>
     <!-- Add User Form -->
     <h3>Add User</h3>
     <form action="/users" method="post">
@@ -27,13 +28,33 @@
     <hr>
 
 <form action="/users/filter" method="get">
+
     <select name="role">
-        
-        <option value="Delivery">Delivery</option>
-        <option value="Marketing Manager">Marketing Manager</option>
-        <option value="Catalog Manager">Catalog Manager</option>
+
+        <option value=""
+            th:selected="${selectedRole == null or selectedRole == ''}">
+            All
+        </option>
+
+        <option value="Delivery"
+            th:selected="${selectedRole == 'Delivery'}">
+            Delivery
+        </option>
+
+        <option value="Marketing Manager"
+            th:selected="${selectedRole == 'Marketing Manager'}">
+            Marketing Manager
+        </option>
+
+        <option value="Catalog Manager"
+            th:selected="${selectedRole == 'Catalog Manager'}">
+            Catalog Manager
+        </option>
+
     </select>
+
     <button type="submit">Filter</button>
+
 </form>
 
 

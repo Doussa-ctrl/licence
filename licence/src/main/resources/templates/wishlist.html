@@ -6,19 +6,26 @@
     <title>My Wishlist</title>
 
    <body>
-    
- <div th:each="item : ${wishlist}" class="card">
+    <a href="/lorem">home</a>
+     <a href="/profile">Profile</a>
+<a href="/catalog">Catalog</a>
 
-    <!-- صورة -->
+<a href="/orders">Orders</a>
+<a href="/cart">Cart</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+ <div th:each="item : ${wishlist}" >
+
+    
     <img th:src="@{${item.product.img}}" width="150">
 
-    <!-- الاسم -->
+    
     <h3 th:text="${item.product.name}"></h3>
 
-    <!-- السعر -->
+    
     <p th:text="${item.product.price} + ' DA'"></p>
-
-    <!-- حذف -->
+    
+    
     <form action="/remove-from-wishlist" method="post">
         <input type="hidden" name="productId" th:value="${item.product.id}">
         <button type="submit">❌ Remove</button>

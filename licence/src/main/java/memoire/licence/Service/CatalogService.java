@@ -1,9 +1,7 @@
 package memoire.licence.Service;
 
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
 import memoire.licence.model.Brand;
 import memoire.licence.model.Product;
 import memoire.licence.Repository.BrandRepository;
@@ -11,7 +9,6 @@ import memoire.licence.Repository.ProductRepository;
 
 @Service
 public class CatalogService {
-
     private final BrandRepository brandRepo;
     private final ProductRepository productRepo;
 
@@ -24,11 +21,11 @@ public class CatalogService {
         return brandRepo.findBySexNameName(sexName);
     }
 
-    public List<Product> getProductsByBrand(Long brandId) {
-        return productRepo.findByBrand_Id(brandId);
-    }
-    public Product getProductById(Long id) {
-    return productRepo.findById(id).orElse(null);
+  public List<Product> getProductsByBrand(Long brandId) {
+    return productRepo.findByBrand_IdAndImgIsNotNull(brandId);
 }
 
+    public Product getProductById(Long id) {
+        return productRepo.findById(id).orElse(null);
+    }
 }

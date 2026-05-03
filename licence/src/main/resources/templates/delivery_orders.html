@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Delivery Dashboard</title>
+</head>
+<body>
+
+<h2>🚚 My Orders</h2>
+
+<!-- AVAILABILITY FORM -->
+<form action="/delivery/availability" method="post">
+
+    <label>Availability:</label>
+
+    <select name="available">
+
+        <option value="true"
+                th:selected="${user.available}">
+            Available 🟢
+        </option>
+
+        <option value="false"
+                th:selected="${!user.available}">
+            Not Available 🔴
+        </option>
+
+    </select>
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+
+<!-- ORDERS TABLE -->
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Address</th>
+    <th>Phone</th>
+    <th>Date</th>
+      <th>total</th>
+
+    <th>Status</th>
+    <th>Action</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="o : ${orders}">
+
+    <td th:text="${o.id}"></td>
+    <td th:text="${o.fullName}"></td>
+    <td th:text="${o.address}"></td>
+    <td th:text="${o.phone}"></td>
+    <td th:text="${o.orderDate}"></td>
+    <td th:text="${o.total}"></td>
+    <td th:text="${o.status}"></td>
+
+    <td>
+        <form action="/delivery/deliver" method="post">
+
+            <input type="hidden" name="orderId" th:value="${o.id}"/>
+
+            <button type="submit"
+                    th:if="${o.status != 'DELIVERED'}">
+                Mark Delivered ✅
+            </button>
+
+        </form>
+    </td>
+<td><form action="/delivery/start-transit" method="post">
+    <input type="hidden" name="orderId" th:value="${o.id}"/>
+
+    <button type="submit"
+            th:if="${o.status == 'ASSIGNED'}">
+        🚚 Start Transit
+    </button>
+</form></td>
+<td><a th:href="@{'/delivery/order/' + ${o.id}}">
+    <button type="button">📄 Details</button>
+</a></td>
+</tr>
+
+</table>
+
+</body>
+</html>

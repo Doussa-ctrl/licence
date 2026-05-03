@@ -17,28 +17,35 @@ public class CustomerController {
     @Autowired
     private UserService service;
 
-    // 🟢 HOME
+    // 🟢 HOME Page
     @GetMapping("/lorem")
     public String home() {
         return "home";
     }
 
+    // About Page
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
+
+    // Contact Page
+    @GetMapping("/contact")
+    public String contact() {
+        return ("contact");
+    }
+
     // 🟢 LOGIN PAGE
     @GetMapping("/logincustomer")
-    public String loginPage(HttpSession session) {
-
-        if (session.getAttribute("user") != null) {
-            return "redirect:/lorem"; // 🔥 ما يرجعش للوغين
-        }
-
+    public String loginPageCustomer(HttpSession session) {
         return "logincustomer";
     }
 
     // 🔐 LOGIN
     @PostMapping("/logincustomer")
     public String login(@RequestParam String username,
-                        @RequestParam String password,
-                        HttpSession session) {
+            @RequestParam String password,
+            HttpSession session) {
 
         User user = service.loginCustomer(username, password);
 
@@ -48,24 +55,21 @@ public class CustomerController {
 
         session.setAttribute("user", user);
 
-        // 🔁 يرجع للصفحة المطلوبة
+       
         String redirect = (String) session.getAttribute("redirectAfterLogin");
 
-        if (redirect != null) {
-            session.removeAttribute("redirectAfterLogin");
-            return "redirect:" + redirect;
-        }
+        session.removeAttribute("redirectAfterLogin");
+        return "redirect:" + redirect;
 
-        return "redirect:/lorem";
     }
 
-    // 🟢 REGISTER PAGE
+    // 🟢 REGISTER PAGE customer
     @GetMapping("/register")
     public String registerPage() {
         return "register";
     }
 
-    // 📝 REGISTER
+    // 📝 REGISTER customer
     @PostMapping("/register")
     public String register(@ModelAttribute User user) {
 
@@ -74,62 +78,4 @@ public class CustomerController {
         return "redirect:/logincustomer";
     }
 
-    // 🚪 LOGOUT
-    @GetMapping("/logout")
-    public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/lorem";
-    }
-
-    // 🔒 CART
-    @GetMapping("/cart")
-    public String cart(HttpSession session) {
-
-        if (session.getAttribute("user") == null) {
-            session.setAttribute("redirectAfterLogin", "/cart");
-            return "redirect:/logincustomer";
-        }
-
-        return "cart";
-    }
-    
-    
-   
-    
-   
-     // 🔒 WISHLIST
-    @GetMapping("/orders")
-    public String orders(HttpSession session) {
-
-        if (session.getAttribute("user") == null) {
-            session.setAttribute("redirectAfterLogin", "/orders");
-            return "redirect:/logincustomer";
-        }
-
-        return "orders";
-    }
-     // 🔒 WISHLIST
-    @GetMapping("/profile")
-    public String profile(HttpSession session) {
-
-        if (session.getAttribute("user") == null) {
-            session.setAttribute("redirectAfterLogin", "/profile");
-            return "redirect:/logincustomer";
-        }
-
-        return "profile";
-    }
-     // 🔒 WISHLIST
-    @GetMapping("/reviews")
-    public String review(HttpSession session) {
-
-        if (session.getAttribute("user") == null) {
-            session.setAttribute("redirectAfterLogin", "/reviews");
-            return "redirect:/logincustomer";
-        }
-
-        return "reviews";
-    }
-
-    
 }

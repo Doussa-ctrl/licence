@@ -10,25 +10,23 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
-import memoire.licence.Service.CatalogmanagerBrandService;
-import memoire.licence.Service.CatalogmanagerProductService;
+import memoire.licence.Service.CatalogManagerService;
 import memoire.licence.model.Product;
 
 
 @Controller
 public class CatalogmanagerController {
      @Autowired
-    private CatalogmanagerBrandService catalogmanagerService;
-@Autowired
-    private CatalogmanagerProductService productService;
+    private CatalogManagerService catalogmanagerService;
+
     // brands management page
-    @GetMapping("catalogmanager/dashboard")
+    @GetMapping("/catalogmanager/dashboard")
 public String brandsPage(Model model) {
     model.addAttribute("brands", catalogmanagerService.getAllBrands());
     model.addAttribute("sexList", catalogmanagerService.getAllSex()); // 🔥
     return "brands";
 }
-
+//add brand
    @PostMapping("/catalogmanager/dashboard")
 public String addBrand(@RequestParam String name,
                        @RequestParam String sexName) {
@@ -40,24 +38,30 @@ public String addBrand(@RequestParam String name,
 
     // Delete Brand
     @PostMapping("/catalogmanager/dashboard/{id}")
-    public String deleteUser(@PathVariable Long id) {
+    public String deleteBrand(@PathVariable Long id) {
         catalogmanagerService.deleteBrand(id);
         return "redirect:/catalogmanager/dashboard";
     }
-    @GetMapping("/products")
-public String page(@RequestParam(required = false) Long brandId,
+ 
+
+   
+   @GetMapping("/products")
+public String productpage(@RequestParam(required = false) Long brandId,
                    Model model) {
 
     List<Product> products;
 
     if (brandId == null) {
-        products = productService.getAllProducts();
+        products = catalogmanagerService.getAllProducts();
     } else {
-        products = productService.getByBrand(brandId);
+        products = catalogmanagerService.getByBrand(brandId);
     }
 
     model.addAttribute("products", products);
-    model.addAttribute("brandList", productService.getAllBrands());
+    model.addAttribute("brandList", catalogmanagerService.getAllBrands());
+
+    // 🔥 مهم جدًا
+    model.addAttribute("brandId", brandId);
 
     return "products";
 }
@@ -68,7 +72,7 @@ public String page(@RequestParam(required = false) Long brandId,
                       @RequestParam int stock,
                       @RequestParam Long brandId) {
 
-        productService.addProduct(name, price, stock, brandId);
+        catalogmanagerService.addProduct(name, price, stock, brandId);
 
         return "redirect:/products";
     }
@@ -76,7 +80,7 @@ public String page(@RequestParam(required = false) Long brandId,
     @PostMapping("/products/{id}")
     public String delete(@PathVariable Long id) {
 
-        productService.deleteProduct(id);
+        catalogmanagerService.deleteProduct(id);
 
         return "redirect:/products";
     }

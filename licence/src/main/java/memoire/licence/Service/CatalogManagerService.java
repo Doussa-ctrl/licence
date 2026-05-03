@@ -8,24 +8,52 @@ import org.springframework.stereotype.Service;
 
 import memoire.licence.Repository.BrandRepository;
 import memoire.licence.Repository.ProductRepository;
+import memoire.licence.Repository.SexRepository;
 import memoire.licence.model.Brand;
 import memoire.licence.model.Product;
+import memoire.licence.model.Sex;
 
 @Service
-public class CatalogmanagerProductService {
+public class CatalogManagerService {
+
+    @Autowired
+    private BrandRepository brandRepository;
 
     @Autowired
     private ProductRepository productRepository;
 
     @Autowired
-    private BrandRepository brandRepository;
+    private SexRepository sexRepository;
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
-    }
+    // 🟩 BRANDS
 
     public List<Brand> getAllBrands() {
         return brandRepository.findAll();
+    }
+
+    public Brand addBrand(String name, String sexName) {
+
+        Sex sex = sexRepository.findById(sexName).orElse(null);
+
+        Brand brand = new Brand();
+        brand.setName(name);
+        brand.setSexName(sex);
+
+        return brandRepository.save(brand);
+    }
+
+    public void deleteBrand(Long id) {
+        brandRepository.deleteById(id);
+    }
+
+    public List<Sex> getAllSex() {
+        return sexRepository.findAll();
+    }
+
+    // 🟦 PRODUCTS
+
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
     }
 
     public void addProduct(String name, BigDecimal price, int stock, Long brandId) {
@@ -37,15 +65,15 @@ public class CatalogmanagerProductService {
         p.setPrice(price);
         p.setStock(stock);
         p.setBrand(brand);
-         
+
         productRepository.save(p);
     }
 
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
     }
-public List<Product> getByBrand(Long brandId) {
-    return productRepository.findByBrand_Id(brandId);
-}
- 
+
+    public List<Product> getByBrand(Long brandId) {
+        return productRepository.findByBrand_Id(brandId);
+    }
 }

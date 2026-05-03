@@ -15,10 +15,12 @@
     <th>Name</th>
     <th>Price</th>
     <th>Stock</th>
-    <th>img details</th>
+    <th>details img</th>
     <th>Catalog img</th>
     <th>3D file</th>
+    <th>Description</th>
     <th>Action</th>
+    <th>Reviews</th>
 </tr>
 
 <tr th:each="product : ${products}">
@@ -27,22 +29,24 @@
     <td th:text="${product.name}"></td>
     <td th:text="${product.price}"></td>
     <td th:text="${product.stock}"></td>
-
+   
+ 
     <td><img th:src="@{${product.img}}" width="100"/></td>
     <td><img th:src="@{${product.imgcata}}" width="100"/></td>
-
+     <td th:text="${product.file3D}"></td>
+ <td th:text="${product.description}"></td>
     <td>
-        <a th:href="@{${product.file3D}}" target="_blank">View 3D</a>
-    </td>
-
-    <td>
-      <form th:action="@{'/marketing/delete/' + ${product.id}}" method="get">
+      <form th:action="@{'/marketing/delete/' + ${product.id}}" method="post">
     <button type="submit" onclick="return confirm('Delete this product?')">
         Delete
     </button>
 </form>
     </td>
-
+<td>
+    <a th:href="@{'/marketing/reviews/product/' + ${product.id}}">
+        View Reviews
+    </a>
+</td>
 </tr>
 
 </table>

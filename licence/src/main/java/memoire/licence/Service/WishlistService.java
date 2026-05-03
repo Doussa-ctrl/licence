@@ -20,7 +20,7 @@ public class WishlistService {
 
     @Autowired
     private ProductRepository productRepository;
-
+// add to wishlist
     public void addToWishlist(User user, Long productId) {
 
         Product product = productRepository.findById(productId).orElse(null);
@@ -31,11 +31,11 @@ public class WishlistService {
             wishlistRepository.save(new WishlistItem(user, product));
         }
     }
-
+  // Wishlist page
  public List<WishlistItem> getWishlist(User user) {
         return wishlistRepository.findByUser(user);
     }
-
+// remove from wishlist
    public void remove(User user, Long productId) {
     wishlistRepository.deleteByUserAndProduct(user.getId(), productId);
 }

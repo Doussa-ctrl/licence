@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h2>Delivered Orders 🟢</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Delivery</th>
+</tr>
+
+<tr th:each="order : ${orders}">
+    <td th:text="${order.id}"></td>
+    <td th:text="${order.user.name}"></td>
+    <td th:text="${order.delivery.name}"></td>
+</tr>
+</table>
+</body>
+</html>

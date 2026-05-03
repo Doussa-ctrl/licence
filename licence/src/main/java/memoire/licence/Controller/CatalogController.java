@@ -28,15 +28,13 @@ public class CatalogController {
             @RequestParam(required = false) Long brandId,
             Model model) {
 
-        List<Brand> brands = null;
-        List<Product> products = null;
+        List<Brand> brands = List.of();
+        List<Product> products = List.of();
 
-        // إذا اختار sex
-        if (sex != null) {
+        if (sex != null && !sex.isEmpty()) {
             brands = catalogService.getBrandsBySex(sex);
         }
 
-        // إذا اختار brand
         if (brandId != null) {
             products = catalogService.getProductsByBrand(brandId);
         }
@@ -48,14 +46,11 @@ public class CatalogController {
 
         return "catalog";
     }
+
     @GetMapping("/product/{id}")
-public String productDetails(@PathVariable Long id, Model model) {
-
-    Product product = catalogService.getProductById(id);
-
-    model.addAttribute("product", product);
-
-    return "product-details";
-}
-
+    public String productDetails(@PathVariable Long id, Model model) {
+        Product product = catalogService.getProductById(id);
+        model.addAttribute("product", product);
+        return "product-details";
+    }
 }

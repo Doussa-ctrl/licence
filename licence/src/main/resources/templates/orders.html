@@ -1,17 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Orders</title>
 </head>
 <body>
-     <a href="/profile">Profile</a>
+ <a href="/profile">Profile</a>
 <a href="/cart">Cart</a>
 <a href="/wishlist">Wishlist</a>
-<a href="/reviews">Reviews</a>
+
 <a href="/catalog">Catalog</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Total</th>
+    <th>Payment</th>
+    <th>Status</th>
+    <th>Date</th>
+</tr>
+
+<tr th:each="order : ${orders}">
+    <td th:text="${order.id}"></td>
+    <td th:text="${order.total}"></td>
+    <td th:text="${order.paymentMethod}"></td>
+    <td th:text="${order.status}"></td>
+
+    <!-- 🕒 وقت جميل -->
+    <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}"></td>
+    <td>
+    <a th:href="@{'/orders/' + ${order.id}}">
+        <button>View Details</button>
+    </a>
+</td>
+</tr>
+</table>
+
 </body>
 </html>

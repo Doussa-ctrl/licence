@@ -8,6 +8,9 @@
 <body>
 
 <h2>Product Management</h2>
+<a th:href="@{/catalogmanager/dashboard}">
+    <button type="button">Back</button>
+</a>
 
 <!-- ➕ ADD PRODUCT -->
 <form action="/products" method="post">
@@ -21,8 +24,8 @@
 
         <option th:each="b : ${brandList}"
                 th:value="${b.id}"
-                th:text="${b.id + ' - ' + b.name}">
-        </option>
+              th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}"></option>
+      
 
     </select>
 
@@ -32,16 +35,18 @@
 <hr>
 <form method="get" action="/products">
 
-    <select name="brandId">
+  
+<select name="brandId">
 
-        
+    <option value="" th:selected="${brandId == null}">All Brands</option>
 
-        <option th:each="b : ${brandList}"
-                th:value="${b.id}"
-                th:text="${b.id + ' - ' + b.name}">
-        </option>
+    <option th:each="b : ${brandList}"
+            th:value="${b.id}"
+            th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}"
+            th:selected="${b.id == brandId}">
+    </option>
 
-    </select>
+</select>
 
     <button type="submit">Filter</button>
 </form>
@@ -63,8 +68,7 @@
     <td th:text="${p.stock}"></td>
 
     <!-- 🔥 brand id + name -->
-    <td th:text="${p.brand.id + ' - ' + p.brand.name}"></td>
-
+<td th:text="${p.brand.sexName.name + ' - ' + p.brand.name}"></td>
     <td>
         <form th:action="@{'/products/' + ${p.id}}" method="post">
             <button>Delete</button>

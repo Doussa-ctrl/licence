@@ -1,17 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reviews</title>
 </head>
 <body>
+ <a href="/lorem">home</a>
      <a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
+<a href="/catalog">Catalog</a>
 <a href="/wishlist">Wishlist</a>
 <a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
+<a href="/cart">Cart</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a>
+<h2>Product Reviews ⭐</h2>
+
+<!-- Form -->
+<form method="post" th:action="@{'/reviews/add/' + ${productId}}">
+
+    <textarea name="comment" placeholder="Write your review..." required></textarea>
+
+    <br><br>
+
+    <input type="number" name="rating" min="1" max="5" required>
+
+    <br><br>
+
+    <button type="submit">Send</button>
+</form>
+
+<hr>
+
+<!-- Reviews List -->
+<div th:if="${#lists.isEmpty(reviews)}">
+    <p>No reviews yet 😢</p>
+</div>
+
+<div th:each="r : ${reviews}" style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+
+     <p>
+        <img th:src="${r.user.imageUrl != null ? r.user.imageUrl : '/images/default.png'}"
+             width="40"
+             height="40"
+             style="border-radius:50%; vertical-align:middle;">
+        <b th:text="${r.user.username}"></b>
+    </p>
+    <p th:text="${r.comment}"></p>
+
+    <p>⭐ <span th:text="${r.rating}"></span></p>
+
+    <small th:text="${r.createdAt}"></small>
+
+</div>
+
 </body>
 </html>

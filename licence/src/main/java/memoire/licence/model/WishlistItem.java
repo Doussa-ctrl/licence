@@ -25,7 +25,7 @@ public WishlistItem(){}
         this.id = id;
     }
 
-    // 🧑 المستخدم
+  
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
@@ -38,7 +38,7 @@ public WishlistItem(){}
         this.user = user;
     }
 
-    // 🛍️ المنتج
+    
     @ManyToOne
     @JoinColumn(name = "product_id")
     private Product product;
@@ -55,6 +55,6 @@ public WishlistItem(){}
         this.product = product;
     }
 
-    // getters setters
+  
 }
 

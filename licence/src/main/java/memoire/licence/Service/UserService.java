@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import memoire.licence.model.User;
@@ -26,7 +27,9 @@ public class UserService {
 
     // Add new user
     public User addUser(User user) {
-        return userRepository.save(user);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+    return userRepository.save(user);
     }
 
     // Delete user
@@ -39,9 +42,9 @@ public class UserService {
  
 public User login(String username, String password) {
 
-    User user = userRepository. findByUsername(username);
+    User user = userRepository.findByUsername(username);
 
-    if (user != null && user.getPassword().equals(password)) {
+    if (user != null && passwordEncoder.matches(password, user.getPassword())) {
         return user;
     }
 
@@ -49,24 +52,31 @@ public User login(String username, String password) {
 }
 
     
-    // Register
-    public void register(User user) {
-        user.setRole("Customer"); // 🔥 مهم
-        userRepository.save(user);
+   @Autowired
+private PasswordEncoder passwordEncoder;
+
+public void register(User user) {
+    user.setRole("Customer");
+
+   
+    user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+    userRepository.save(user);
+}
+
+    // Login Customer
+  
+public User loginCustomer(String username, String password) {
+
+    User user = userRepository.findByUsername(username);
+
+    if (user != null &&
+        passwordEncoder.matches(password, user.getPassword()) &&
+        "Customer".equals(user.getRole())) {
+
+        return user;
     }
 
-    // Login
-    public User loginCustomer(String username, String password) {
-
-        User user = userRepository.findByUsername(username);
-
-        if (user != null &&
-            user.getPassword().equals(password) &&
-            "Customer".equals(user.getRole())) {
-
-            return user;
-        }
-
-        return null;
-    }
+    return null;
+}
 }

@@ -12,12 +12,17 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 
+
    @Entity
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     private String name;
    private BigDecimal price;
@@ -109,5 +114,4 @@ public void setImgcata(String imgcata) {
     this.imgcata = imgcata;
 }
 
-  
 }

@@ -45,7 +45,7 @@ public class AdminController {
         userService.deleteUser(id);
         return "redirect:/users";
     }
-    @GetMapping("/users/filter")
+   @GetMapping("/users/filter")
 public String filterUsers(@RequestParam(required = false) String role, Model model) {
 
     List<User> users;
@@ -56,7 +56,10 @@ public String filterUsers(@RequestParam(required = false) String role, Model mod
         users = userService.getUsersByRole(role);
     }
 
+    // 🟢 هنا تضيفيها
+    model.addAttribute("selectedRole", role);
+
     model.addAttribute("users", users);
-    return "users"; // نفس الصفحة
+    return "users";
 }
 }

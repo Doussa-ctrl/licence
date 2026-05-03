@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pending Orders</title>
+</head>
+<body>
+
+    
+
+  <a href="/admin/dashboard">back</a>
+
+
+  
+<h2>🟡 Pending Orders (Not Assigned)</h2>
+
+<a href="/admin/orders/active">Active</a>
+<a href="/admin/orders/delivered">Delivered</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Address</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="o : ${orders}">
+
+    <td th:text="${o.id}"></td>
+    <td th:text="${o.fullName}"></td>
+    <td th:text="${o.address}"></td>
+
+    <td>
+
+        <form action="/admin/orders/assign" method="post">
+
+            <input type="hidden" name="orderId" th:value="${o.id}"/>
+
+            <select name="deliveryId">
+
+                <option th:each="d : ${deliveryList}"
+                        th:value="${d.id}"
+                        th:text="${d.username}">
+                </option>
+
+            </select>
+
+            <button type="submit">Assign 🚚</button>
+
+        </form>
+
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Details</title>
+</head>
+<body>
+<a th:href="@{/delivery/orders}">
+    <button type="button">Back</button>
+</a>
+<h2>📦 Order Items</h2>
+
+<!-- INFO -->
+<p><b>Order ID:</b> <span th:text="${order.id}"></span></p>
+<p><b>Status:</b> <span th:text="${order.status}"></span></p>
+<p><b>Client:</b> <span th:text="${order.fullName}"></span></p>
+
+<hr>
+
+<!-- ITEMS TABLE -->
+<table border="1">
+
+<tr>
+    <th>Product</th>
+    <th>image</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Total</th>
+</tr>
+
+<tr th:each="item : ${order.items}">
+
+    <td th:text="${item.product.name}"></td>
+      <td>
+        <img th:src="${item.product.img}"
+             alt="product image"
+             width="60"
+             height="60"/>
+    </td>
+
+    <td th:text="${item.quantity}"></td>
+
+    <td th:text="${item.price}"></td>
+
+    <td th:text="${item.price * item.quantity}"></td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a href="/delivery/orders">⬅ Back</a>
+
+</body>
+</html>
