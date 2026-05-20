@@ -3,88 +3,325 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users</title>
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #021d14, #033d2b);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #00ffcc;
+            --bg-dark: #021d14;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-strong: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== LINKS ===== */
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+            margin-right: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* ===== TITLES ===== */
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* ===== CONTAINERS ===== */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .box {
+            background: var(--glass-strong);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .filter-box {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        /* ===== FORM ===== */
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        input,
+        select {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            min-width: 180px;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 255, 200, 0.15);
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        td form {
+            display: inline;
+        }
+
+        td button {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+    @media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    /* ===== FORMS ===== */
+    form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    input, select, button {
+        width: 100%;
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+
+    .box {
+        padding: 12px;
+    }
+
+    /* ===== TABLE FIX ===== */
+    .table-container {
+        overflow-x: hidden;
+    }
+
+    table {
+        width: 100%;
+        min-width: unset;
+        font-size: 0.75rem;
+        table-layout: fixed;
+    }
+
+    th, td {
+        padding: 6px;
+        word-break: break-word;
+    }
+
+    /* ===== buttons ===== */
+    td button {
+        width: 100%;
+        font-size: 0.75rem;
+    }
+
+    /* ===== links ===== */
+    a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+    }
+}
+    </style>
 </head>
 
 <body>
-   
-    <h2>Manage Users</h2>
-<a href="/admin/dashboard">back</a>
-    <!-- Add User Form -->
-    <h3>Add User</h3>
-    <form action="/users" method="post">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="text" name="phoneNumber" placeholder="Phone Number" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <select name="role" required>
-            <option value="Delivery">Delivery</option>
-            <option value="Marketing Manager">Marketing Manager</option>
-            <option value="Catalog Manager">Catalog Manager</option>
-        </select>
-        <button type="submit">Confirm</button>
-    </form>
 
-    <hr>
+    <div class="container">
 
-<form action="/users/filter" method="get">
+        <h2>👤 Manage Users</h2>
 
-    <select name="role">
+        <a href="/admin/dashboard">⬅ Back</a>
 
-        <option value=""
-            th:selected="${selectedRole == null or selectedRole == ''}">
-            All
-        </option>
+        <!-- ===== ADD USER ===== -->
+        <div class="box">
+            <h3>Add User</h3>
+ <p th:if="${error}" style="color:#ff4d4d; text-align:center; margin-bottom:10px; font-weight:bold;">
+        <span th:text="${error}"></span>
+    </p>
+            <form action="/users" method="post">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="text" name="phoneNumber" placeholder="Phone Number" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
 
-        <option value="Delivery"
-            th:selected="${selectedRole == 'Delivery'}">
-            Delivery
-        </option>
+                <select name="role" required>
+                    <option value="">Choose Role</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Marketing Manager">Marketing Manager</option>
+                    <option value="Catalog Manager">Catalog Manager</option>
+                </select>
 
-        <option value="Marketing Manager"
-            th:selected="${selectedRole == 'Marketing Manager'}">
-            Marketing Manager
-        </option>
+                <button type="submit">Add User</button>
+            </form>
+        </div>
 
-        <option value="Catalog Manager"
-            th:selected="${selectedRole == 'Catalog Manager'}">
-            Catalog Manager
-        </option>
+        <!-- ===== FILTER ===== -->
+        <div class="box filter-box">
+            <h3>Filter Users</h3>
 
-    </select>
+            <form action="/users/filter" method="get">
 
-    <button type="submit">Filter</button>
+                <select name="role">
+                    <option value=""
+                        th:selected="${selectedRole == null or selectedRole == ''}">
+                        All
+                    </option>
 
-</form>
+                    <option value="Delivery"
+                        th:selected="${selectedRole == 'Delivery'}">
+                        Delivery
+                    </option>
 
+                    <option value="Marketing Manager"
+                        th:selected="${selectedRole == 'Marketing Manager'}">
+                        Marketing Manager
+                    </option>
 
-    <!-- Users List -->
-    <table>
-        <thead>
-            <tr>
-                <th>Username</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th>Role</th>
-                
-            </tr>
-        </thead>
+                    <option value="Catalog Manager"
+                        th:selected="${selectedRole == 'Catalog Manager'}">
+                        Catalog Manager
+                    </option>
+                </select>
 
-        <tbody>
-            <tr th:each="user : ${users}">
-                <td th:text="${user.username}"></td>
-                <td th:text="${user.phoneNumber}"></td>
-                <td th:text="${user.email}"></td>
-                <td th:text="${user.role}"></td>
-                <td>
-                    <form th:action="@{'/users/' + ${user.id}}" method="post">
-                        <button type="submit">Delete</button>
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+                <button type="submit">Filter</button>
+            </form>
+        </div>
+
+        <!-- ===== TABLE ===== -->
+        <div class="table-container">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.username}"></td>
+                        <td th:text="${user.phoneNumber}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.role}"></td>
+
+                        <td>
+                            <form th:action="@{'/users/' + ${user.id}}" method="post">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
 
 </body>
-
 </html>

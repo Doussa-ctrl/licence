@@ -1,38 +1,172 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Delivery Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #021d14, #033d2b);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    color: var(--primary, #00ffcc);
+    margin-bottom: 25px;
+}
+
+/* ===== FORM ===== */
+form {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+select, button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    margin: 5px;
+    font-weight: bold;
+     background: #00ffcc;
+    color: #021d14;
+    cursor: pointer;
+}
+select:hover{
+     background: white;
+}
+
+
+button:hover {
+    background: white;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    background: rgba(0, 255, 200, 0.15);
+    color: #00ffcc;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== STATUS ===== */
+.status {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+        display: flex;
+        justify-content: center;   /* 👈 هذا هو السر */
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        margin: auto;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 1.3rem;
+    }
+
+    form {
+        text-align: center;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+        margin: 0 auto; /* 👈 هذا يوسّط الجدول */
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 8px;
+        text-align: center;
+    }
+
+    button {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+    }
+}
+
+</style>
 </head>
+
 <body>
+
+<div class="container">
 
 <h2>🚚 My Orders</h2>
 
-<!-- AVAILABILITY FORM -->
+<!-- AVAILABILITY -->
 <form action="/delivery/availability" method="post">
 
-    <label>Availability:</label>
-
     <select name="available">
-
-        <option value="true"
-                th:selected="${user.available}">
-            Available 🟢
-        </option>
-
-        <option value="false"
-                th:selected="${!user.available}">
-            Not Available 🔴
-        </option>
-
+        <option value="true" th:selected="${user.available}">Available 🟢</option>
+        <option value="false" th:selected="${!user.available}">Not Available 🔴</option>
     </select>
 
     <button type="submit">Save</button>
 </form>
 
-<br>
-
-<!-- ORDERS TABLE -->
-<table border="1">
+<!-- TABLE -->
+<div class="table-container">
+<table>
 
 <tr>
     <th>ID</th>
@@ -40,9 +174,9 @@
     <th>Address</th>
     <th>Phone</th>
     <th>Date</th>
-      <th>total</th>
-
+    <th>Total</th>
     <th>Status</th>
+    <th>Action</th>
     <th>Action</th>
     <th>Action</th>
 </tr>
@@ -54,35 +188,39 @@
     <td th:text="${o.address}"></td>
     <td th:text="${o.phone}"></td>
     <td th:text="${o.orderDate}"></td>
-    <td th:text="${o.total}"></td>
-    <td th:text="${o.status}"></td>
+    <td th:text="${o.total}+'DZD'"></td>
+    <td class="status" th:text="${o.status}"></td>
 
     <td>
         <form action="/delivery/deliver" method="post">
-
             <input type="hidden" name="orderId" th:value="${o.id}"/>
-
-            <button type="submit"
-                    th:if="${o.status != 'DELIVERED'}">
+            <button type="submit" th:if="${o.status != 'DELIVERED'}">
                 Mark Delivered ✅
             </button>
-
         </form>
     </td>
-<td><form action="/delivery/start-transit" method="post">
-    <input type="hidden" name="orderId" th:value="${o.id}"/>
 
-    <button type="submit"
-            th:if="${o.status == 'ASSIGNED'}">
-        🚚 Start Transit
-    </button>
-</form></td>
-<td><a th:href="@{'/delivery/order/' + ${o.id}}">
-    <button type="button">📄 Details</button>
-</a></td>
+    <td>
+        <form action="/delivery/start-transit" method="post">
+            <input type="hidden" name="orderId" th:value="${o.id}"/>
+            <button type="submit" th:if="${o.status == 'ASSIGNED'}">
+                🚚 Start Transit
+            </button>
+        </form>
+    </td>
+
+    <td>
+        <a th:href="@{'/delivery/order/' + ${o.id}}">
+            <button type="button">📄 Details</button>
+        </a>
+    </td>
+
 </tr>
 
 </table>
+</div>
+
+</div>
 
 </body>
 </html>

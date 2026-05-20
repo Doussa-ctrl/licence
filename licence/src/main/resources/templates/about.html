@@ -1,17 +1,228 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-     <a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
+    <title>About - Lorem</title>
 
-<a href="/contact">Contact</a>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;1,600;1,700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= BASIC ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f2f2;
+            color: #021d14;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #003d2b;
+            padding: 14px 25px;
+            color: white;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-family: 'Aguafina Script', cursive;
+            font-size: 40px;
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            padding: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: #00ffcc;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #00ffcc;
+        }
+
+        /* ================= ABOUT BOX ================= */
+        .about-box {
+            width: 90%;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 60px 30px;
+            text-align: center;
+
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #003d2b;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .about-box:hover {
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 18px #00ffcc;
+        }
+
+        /* ================= TITLE ================= */
+        .about-title {
+            font-size: 50px;
+            margin-bottom: 25px;
+            color: #003d2b;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        /* ================= TEXT ================= */
+        .about-text {
+            font-size: 22px;
+            line-height: 1.8;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 40px;
+        }
+
+        /* ================= IMAGE ================= */
+        .bottom-image {
+            text-align: center;
+        }
+
+        .bottom-image img {
+            width: 85%;
+            max-width: 700px;
+            border-radius: 20px;
+            border: 2px solid #003d2b;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+        }
+
+        .bottom-image img:hover {
+            transform: scale(1.02);
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 18px #00ffcc;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #003d2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 20px;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        /* ================= MOBILE ================= */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .about-title {
+                font-size: 38px;
+            }
+
+            .about-text {
+                font-size: 16px;
+            }
+
+            .bottom-image img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+
+        <div class="logo">Lorem</div>
+
+        <nav>
+
+
+
+
+
+
+            <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+          
+            <a th:href="@{/profile}">PROFILE</a>
+        </nav>
+
+    </header>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about-box">
+
+        <h1 class="about-title">Our Story</h1>
+
+        <p class="about-text">
+            At Lorem, we believe luxury is more than style —
+            it is a statement of identity and ambition.
+            Our collections are inspired by timeless elegance,
+            modern innovation, and the passion for perfection.
+        </p>
+
+        <!-- ================= IMAGE ================= -->
+        <div class="bottom-image">
+            <img th:src="@{/image/lorem4.png}" alt="Luxury Watch">
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        © 2026 Lorem - All Rights Reserved
+    </footer>
+
 </body>
+
 </html>

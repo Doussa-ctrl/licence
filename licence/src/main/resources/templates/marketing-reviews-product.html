@@ -1,31 +1,181 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Product Reviews</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Reviews</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #021d14, #033d2b);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+    --primary: #00ffcc;
+    --glass: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+/* ===== BACK BUTTON ===== */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+a:hover {
+    background: var(--primary);
+    color: #021d14;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+    background: rgba(0, 255, 200, 0.15);
+    color: var(--primary);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ===== USER IMAGE ===== */
+.user-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+/* ===== DELETE BUTTON ===== */
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+
+    .user-img {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-<h2>Product Reviews 🛠️</h2>
+<div class="container">
+
+<h2>🛠️ Product Reviews</h2>
 
 <a href="/marketing/products/with-image">⬅ Back</a>
 
-<table border="1">
+<div class="table-container">
+
+<table>
 
 <tr>
     <th>User</th>
+    <th>Name</th>
     <th>Comment</th>
     <th>Rating</th>
     <th>Action</th>
 </tr>
 
 <tr th:each="r : ${reviews}">
-<td><img th:src="${r.user.imageUrl != null ? r.user.imageUrl : '/images/default.png'}"
-             width="40"
-             height="40"
-             style="border-radius:50%; vertical-align:middle;"></td>
- 
+
+    <!-- IMAGE -->
+    <td>
+        <img class="user-img"
+             th:src="${r.user.imageUrl != null ? r.user.imageUrl : '/images/default.png'}"/>
+    </td>
+
+    <!-- USERNAME -->
     <td th:text="${r.user.username}"></td>
+
     <td th:text="${r.comment}"></td>
     <td th:text="${r.rating}"></td>
 
@@ -38,6 +188,10 @@
 </tr>
 
 </table>
+
+</div>
+
+</div>
 
 </body>
 </html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat AI</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f2f2f2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    font-family:'Montserrat', sans-serif;
+    color:#021d14;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#003d2b;
+    padding:14px 25px;
+    color:white;
+}
+
+.logo{
+    font-family:'Aguafina Script', cursive;
+    font-size:40px;
+}
+
+/* CHAT BOX */
+.chat-container{
+    width:90%;
+    max-width:600px;
+    margin:60px auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    border:2px solid #003d2b;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.chat-container:hover{
+    border-color:#00ffcc;
+    box-shadow:0 0 15px #00ffcc;
+}
+
+h2{
+    font-family:'Aguafina Script', cursive;
+    font-size:45px;
+    color:#003d2b;
+    margin-bottom:25px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#003d2b;
+    box-shadow:0 0 8px rgba(0,61,43,0.3);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#003d2b;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ffcc;
+    color:#021d14;
+    transform:scale(1.02);
+}
+
+/* RESPONSE */
+#res{
+    margin-top:20px;
+    font-size:16px;
+    color:#333;
+    min-height:40px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:auto;
+    background:#003d2b;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-family:'Aguafina Script', cursive;
+    font-size:20px;
+}
+/* PRODUCT CARD */
+
+.product-card{
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+    background:#fafafa;
+    text-align:left;
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-card h3{
+    color:#003d2b;
+    margin-bottom:8px;
+}
+
+.product-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#003d2b;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.product-btn:hover{
+    background:#00ffcc;
+    color:#021d14;
+}
+</style>
+
+<body>
+
+<header>
+    <div class="logo">Lorem</div>
+    
+</header>
+
+<div class="chat-container">
+
+    <h2>⌚ Watch AI Chat</h2>
+
+    <input id="msg" placeholder="اكتب سؤالك هنا">
+    <button onclick="send()">إرسال</button>
+
+    <p id="res"></p>
+
+</div>
+
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
+
+<script>
+async function send() {
+    let msg = document.getElementById("msg").value;
+
+    let response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain"
+        },
+        body: msg
+    });
+
+    let data = await response.text();
+   document.getElementById("res").innerHTML = data;
+}
+</script>
+
+</body>
+</html>

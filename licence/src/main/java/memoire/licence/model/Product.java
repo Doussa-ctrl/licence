@@ -33,7 +33,7 @@ public class Product {
     private Brand brand;
   
 
-   private String file3D;
+   private String file3D="NULL";
 
 private String img;
 
@@ -65,8 +65,8 @@ private String imgcata;
         return price;
     }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
+    public void setPrice(BigDecimal price2) {
+        this.price = price2;
     }
 
     public int getStock() {
@@ -113,5 +113,14 @@ public void setImg(String img) {
 public void setImgcata(String imgcata) {
     this.imgcata = imgcata;
 }
+  private boolean active = true;
+
+  public boolean isActive() {
+    return active;
+  }
+
+  public void setActive(boolean active) {
+    this.active = active;
+  }
 
 }

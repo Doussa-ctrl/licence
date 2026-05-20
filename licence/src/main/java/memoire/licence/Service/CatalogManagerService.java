@@ -25,55 +25,112 @@ public class CatalogManagerService {
     @Autowired
     private SexRepository sexRepository;
 
-    // 🟩 BRANDS
+    // =========================
+    // 🟣 BRANDS
+    // =========================
 
     public List<Brand> getAllBrands() {
-        return brandRepository.findAll();
+        return brandRepository.findByActiveTrue();
     }
 
-    public Brand addBrand(String name, String sexName) {
-
-        Sex sex = sexRepository.findById(sexName).orElse(null);
-
-        Brand brand = new Brand();
-        brand.setName(name);
-        brand.setSexName(sex);
-
-        return brandRepository.save(brand);
-    }
-
-    public void deleteBrand(Long id) {
-        brandRepository.deleteById(id);
+    public List<Brand> getBrandsBySex(String sexName) {
+        return brandRepository.findBySexNameNameAndActiveTrue(sexName);
     }
 
     public List<Sex> getAllSex() {
         return sexRepository.findAll();
     }
 
-    // 🟦 PRODUCTS
+    public Brand addBrand(String name, String sexName) {
+
+        Sex sex = sexRepository.findById(sexName)
+                .orElseThrow(() -> new RuntimeException("Sex not found"));
+
+        Brand brand = new Brand();
+        brand.setName(name);
+        brand.setSexName(sex);
+        brand.setActive(true);
+
+        return brandRepository.save(brand);
+    }
+
+    // ❌ Soft Delete Brand
+    public void deleteBrand(Long id) {
+
+        Brand brand = brandRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Brand not found"));
+
+        brand.setActive(false);
+
+        // تعطيل منتجاته
+        for (Product p : brand.getProducts()) {
+            p.setActive(false);
+            productRepository.save(p);
+        }
+
+        brandRepository.save(brand);
+    }
+
+    // =========================
+    // 🟢 PRODUCTS
+    // =========================
 
     public List<Product> getAllProducts() {
-        return productRepository.findAll();
+        return productRepository.findByActiveTrueAndBrand_ActiveTrue();
+    }
+
+    public List<Product> getByBrand(Long brandId) {
+        return productRepository.findByBrand_IdAndActiveTrueAndBrand_ActiveTrue(brandId);
     }
 
     public void addProduct(String name, BigDecimal price, int stock, Long brandId) {
 
-        Brand brand = brandRepository.findById(brandId).orElse(null);
+        Brand brand = brandRepository.findById(brandId)
+                .orElseThrow(() -> new RuntimeException("Brand not found"));
+
+        if (!brand.isActive()) {
+            throw new RuntimeException("Cannot add product to inactive brand");
+        }
 
         Product p = new Product();
         p.setName(name);
         p.setPrice(price);
         p.setStock(stock);
         p.setBrand(brand);
+        p.setActive(true);
 
         productRepository.save(p);
     }
 
+    // ❌ Soft Delete Product
     public void deleteProduct(Long id) {
-        productRepository.deleteById(id);
-    }
 
-    public List<Product> getByBrand(Long brandId) {
-        return productRepository.findByBrand_Id(brandId);
+        Product p = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        p.setActive(false);
+
+        productRepository.save(p);
     }
+    public void updateProduct(Long id,
+                          String name,
+                          BigDecimal price,
+                          int stock) {
+
+    Product product = productRepository.findById(id).orElse(null);
+
+    if(product != null) {
+
+        product.setName(name);
+        product.setPrice(price);
+        product.setStock(stock);
+
+        productRepository.save(product);
+    }
+}
+public Product getProductById(Long id) {
+
+    return productRepository.findById(id).orElse(null);
+
+}
 }

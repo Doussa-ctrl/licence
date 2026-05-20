@@ -1,54 +1,255 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Details</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Aguafina+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= BASIC ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            color: #021d14;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #003d2b;
+            padding: 14px 25px;
+            color: white;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-family: 'Aguafina Script', cursive;
+            font-size: 40px;
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            padding: 5px;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: #00ffcc;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #00ffcc;
+        }
+
+        /* ================= TITLE ================= */
+        h2 {
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 40px;
+            color: #003d2b;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        h3 {
+            text-align: center;
+            margin: 20px 0;
+            color: #003d2b;
+        }
+
+        /* ================= TABLE ================= */
+        table {
+            width: 95%;
+            max-width: 1000px;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: #003d2b;
+            color: white;
+            padding: 14px;
+            font-size: 22px;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        td {
+            text-align: center;
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 18px;
+        }
+
+        td img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        td img:hover {
+            transform: scale(1.08);
+        }
+
+        /* ================= BUTTON ================= */
+        button {
+            background: #003d2b;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #00ffcc;
+            color: #021d14;
+            transform: scale(1.05);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #003d2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 20px;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        /* ================= MOBILE ================= */
+        @media (max-width: 768px) {
+  header {
+                flex-direction: column;
+                text-align: center;
+            }
+            h2 {
+                font-size: 26px;
+            }
+
+            table {
+                width: 100%;
+            }
+
+            th {
+                font-size: 18px;
+            }
+
+            td {
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            td img {
+                width: 60px;
+                height: 60px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h2>Order Details</h2>
-<a th:href="@{/orders}">
-    <button type="button">Back</button>
-</a>
- <a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-<a href="/lorem">home</a>
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="logo">Lorem</div>
 
+    <nav>
+        <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/ORDERS}">Orders</a>
+            <a th:href="@{/contact}">CONTACT</a>
+               <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+    </nav>
+</header>
+
+<!-- ================= TITLE ================= -->
+<h2>Order Details</h2>
+
+<!-- BACK -->
+<div style="text-align:center;">
+    <a th:href="@{/orders}">
+        <button type="button">⬅ Back</button>
+    </a>
+</div>
 
 <h3>Items</h3>
 
-<table border="1">
+<!-- ================= TABLE ================= -->
+<table>
+    <tr>
+        <th>Image</th>
+        <th>Product</th>
+        <th>Total Price</th>
+        <th>Quantity</th>
+    </tr>
 
-<tr>
-    <th>img</th>
-    <th>Product</th>
-    <th>Price</th>
-    <th>Quantity</th>
-</tr>
+    <tr th:each="item : ${order.items}">
+        <td>
+            <img th:src="${item.product.img}">
+        </td>
 
-<tr th:each="item : ${order.items}">
-     <td>
-        <img th:src="${item.product.img}"
-             width="60"
-             height="60"
-             style="object-fit:cover; border-radius:8px;">
-    </td>
-    <td th:text="${item.product.name}"></td>
-   
-   <td th:text="${item.price * item.quantity}"></td>
-    <td th:text="${item.quantity}"></td>
-</tr>
+        <td th:text="${item.product.name}"></td>
 
+        <td th:text="${item.price * item.quantity}+'DZD'"></td>
+
+        <td th:text="${item.quantity}"></td>
+    </tr>
 </table>
 
-<br>
-
-<a href="/orders">⬅ Back</a>
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

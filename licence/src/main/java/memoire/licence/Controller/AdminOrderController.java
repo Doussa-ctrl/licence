@@ -44,4 +44,11 @@ public class AdminOrderController {
 
         return "redirect:/admin/orders/pending";
     }
+    @PostMapping("/delete")
+public String deleteOrder(@RequestParam Long id)
+{
+    service.deleteOrder(id);
+
+    return "redirect:/admin/orders/pending";
+}
 }

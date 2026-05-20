@@ -91,7 +91,7 @@ public class User {
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
-    private boolean available;
+    private boolean available=true;
 
 
 
@@ -102,5 +102,15 @@ public class User {
     public void setAvailable(boolean available) {
         this.available = available;
     }
+   private boolean active=true;
 
+
+
+   public boolean isActive() {
+    return active;
+   }
+
+   public void setActive(boolean active) {
+    this.active = active;
+   }
 }

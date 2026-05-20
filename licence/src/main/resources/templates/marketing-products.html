@@ -1,48 +1,290 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products Without Image</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #00ffcc;
+    --bg-dark: #021d14;
+    --glass: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #021d14, #033d2b);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ===== NAV ===== */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+a:hover {
+    background: var(--primary);
+    color: var(--bg-dark);
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+    background: rgba(0, 255, 200, 0.15);
+    color: var(--primary);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ===== FORM INSIDE TABLE ===== */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ===== FILE INPUT ===== */
+.file-input {
+    display: none;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 8px 12px;
+    background: var(--primary);
+    color: var(--bg-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.file-label:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* ===== TEXTAREA ===== */
+textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: var(--glass);
+    color: white;
+}
+
+textarea::placeholder {
+    color: #ccc;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: var(--bg-dark);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    table {
+        min-width: 700px;
+        margin: auto;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+
+    /* ===== FILE BUTTON (SMALLER) ===== */
+    .file-label {
+        width: auto;
+        display: inline-block;
+        padding: 8px 10px;
+        font-size: 0.75rem;
+        margin-bottom: 6px;
+    }
+
+    /* ===== UPLOAD BUTTON (SMALL) ===== */
+    button {
+        width: auto;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    /* ===== TEXTAREA (MEDIUM BUT SMALLER) ===== */
+    textarea {
+        height: 60px;   /* أصغر من قبل */
+        font-size: 0.8rem;
+    }
+}
+</style>
+
+</head>
+
 <body>
 
-<h2>Products Without Image</h2>
+<div class="container">
 
-<a th:href="@{/marketing/products/with-image}">
-    <button type="button">View Completed Products</button>
-</a>
+    <!-- NAV -->
+    <div class="top-nav">
+       
+        <a href="/marketing/products/with-image">✔ Completed Products</a>
+    </div>
 
-<table border="1">
+    <!-- TITLE -->
+    <h2>📦 Products Without Image</h2>
 
-<tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Price</th>
-    <th>Stock</th>
-   
-    <th>Upload</th>
-</tr>
+    <!-- TABLE -->
+    <div class="table-container">
 
-<tr th:each="product : ${products}">
+        <table>
 
-    <td th:text="${product.id}"></td>
-    <td th:text="${product.name}"></td>
-    <td th:text="${product.price}"></td>
-    <td th:text="${product.stock}"></td>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Upload</th>
+            </tr>
 
-    <td>
-        <form th:action="@{/marketingmanager/dashboard/add-media}" method="post" enctype="multipart/form-data">
+            <tr th:each="product : ${products}">
 
-            <input type="hidden" name="id" th:value="${product.id}" />
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.price}+'DZD'"></td>
+                <td th:text="${product.stock}"></td>
 
-          <label >Details img :<input type="file" name="img" required /></label><br>
-           <label>Catalog img :<input type="file" name="imgcata" required /></label><br>
-         <label> File3D : <input type="file" name="file3D" required /></label> <br>
-<textarea name="description" placeholder="Enter product description" required></textarea><br>
-            <button type="submit">Upload</button>
+                <td>
 
-        </form>
-    </td>
+                    <form class="upload-form"
+                          th:action="@{/marketingmanager/dashboard/add-media}"
+                          method="post"
+                          enctype="multipart/form-data">
 
-</tr>
+                        <input type="hidden" name="id" th:value="${product.id}" />
 
-</table>
+                        <!-- FILES -->
+                        <label class="file-label">
+                            📁 Details Image
+                            <input type="file" name="img" class="file-input" required>
+                        </label>
+
+                        <label class="file-label">
+                            🖼 Catalog Image
+                            <input type="file" name="imgcata" class="file-input" required>
+                        </label>
+
+                        <label class="file-label">
+                            🧊 3D File
+                            <input type="file" name="file3D" class="file-input" >
+                        </label>
+
+                        <!-- DESCRIPTION -->
+                        <textarea name="description"
+                                  rows="2"
+                                  placeholder="Enter product description..."
+                                  required></textarea>
+
+                        <button type="submit">🚀 Upload</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
 
 </body>
 </html>

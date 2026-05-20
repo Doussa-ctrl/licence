@@ -2,10 +2,12 @@ package memoire.licence.Controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
 
 import jakarta.servlet.http.HttpSession;
 import memoire.licence.Service.UserService;
@@ -70,12 +72,23 @@ public class CustomerController {
     }
 
     // 📝 REGISTER customer
-    @PostMapping("/register")
-    public String register(@ModelAttribute User user) {
+   @PostMapping("/register")
+public String register(@ModelAttribute User user, Model model) {
 
-        service.register(user);
+    boolean success = service.register(user);
 
-        return "redirect:/logincustomer";
+    if (!success) {
+        model.addAttribute("error", "Username already exists!");
+        return "register";
     }
 
+    return "redirect:/logincustomer";
+}
+@GetMapping("/logout")
+public String logout(HttpSession session) {
+
+    session.invalidate(); // 🔥 يمسح كل بيانات المستخدم
+
+    return "redirect:/lorem";
+}
 }

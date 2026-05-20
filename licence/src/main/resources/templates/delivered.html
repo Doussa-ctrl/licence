@@ -1,32 +1,232 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delivered Orders</title>
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #021d14, #033d2b);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== VARIABLES ===== */
+        :root {
+            --primary: #00ffcc;
+            --bg-dark: #021d14;
+            --glass: rgba(255, 255, 255, 0.06);
+            --success: #7CFFB2;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ===== NAV ===== */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* ===== TITLE ===== */
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 255, 200, 0.15);
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== DELIVERED STYLE ===== */
+        .delivered {
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+
+            body {
+                padding: 10px;
+                display: flex;
+                justify-content: center;
+                /* الصفحة في الوسط */
+                align-items: flex-start;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                margin: auto;
+            }
+
+            /* NAV */
+            .top-nav,
+            .nav-links {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            /* TITLE */
+            h2 {
+                text-align: center;
+                font-size: 1.3rem;
+            }
+
+            /* TABLE */
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                /* scroll طبيعي مثل Active */
+            }
+
+            table {
+                min-width: 600px;
+                margin: 0 auto;
+            }
+
+            th,
+            td {
+                font-size: 0.75rem;
+                padding: 8px;
+                text-align: center;
+            }
+
+            /* delivered text */
+            .delivered {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<h2>🟢 Delivered Orders</h2>
+    <div class="container">
 
-<a href="/admin/orders/pending">Pending</a>
-<a href="/admin/orders/active">Active</a>
+        <!-- ===== NAV ===== -->
+        <div class="top-nav">
 
-<table border="1">
+            <a href="/admin/dashboard">⬅ Back</a>
 
-<tr>
-    <th>ID</th>
-    <th>Client</th>
-    <th>Delivery</th>
-</tr>
+            <div class="nav-links">
+                <a href="/admin/orders/pending">🟡 Pending</a>
+                <a href="/admin/orders/active">🟠 Active</a>
+            </div>
 
-<tr th:each="o : ${orders}">
+        </div>
 
-    <td th:text="${o.id}"></td>
-    <td th:text="${o.fullName}"></td>
-    <td th:text="${o.delivery.username}"></td>
+        <!-- ===== TITLE ===== -->
+        <h2>🟢 Delivered Orders</h2>
 
-</tr>
+        <!-- ===== TABLE ===== -->
+        <div class="table-container">
+            <table>
 
-</table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Delivery</th>
+                          <th>Address</th>
+                        <th>Phone</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="o : ${orders}">
+
+                        <td th:text="${o.id}"></td>
+                        <td th:text="${o.fullName}"></td>
+                        <td class="delivered" th:text="${o.delivery.username}"></td>
+                         <td th:text="${o.address}"></td>
+                        <td th:text="${o.phone}"></td>
+                        <td th:text="${o.orderDate}"></td>
+                        <td th:text="${o.total}+'DZD'"></td>
+                        <td>
+   
+</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
 
 </body>
+
 </html>

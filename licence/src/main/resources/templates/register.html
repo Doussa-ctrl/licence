@@ -1,35 +1,155 @@
-
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Create Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Aguafina+Script&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:url('/image/lorem.png') no-repeat center center;
+    background-size:105%;
+    font-family:'Montserrat', sans-serif;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#003d2b;
+    padding:2px;
+    color:white;
+}
+
+.logo{
+    font-family:'Aguafina Script', cursive;
+    font-size:20px;
+}
+
+/* LOGIN WRAPPER (نفس login) */
+.login-wrapper{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BOX (نفس login) */
+.login-box{
+    width:380px;
+    padding:25px;
+    border-radius:16px;
+    background: rgba(0, 61, 43, 0.85);
+    backdrop-filter: blur(8px);
+    text-align:center;
+    color:white;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#00ffcc;
+    color:#021d14;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:white;
+}
+
+/* FOOTER */
+footer{
+    background:#003d2b;
+    color:white;
+    text-align:center;
+    padding:5px;
+    margin-top:auto;
+    font-family:'Aguafina Script', cursive;
+    font-size:20px;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+   body{
+        background-size:150%;
+        background-position:center top;
+    }
+
+    .login-box{
+        width:75%;
+        padding:15px;
+        border-radius:14px;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-<h2>Create Account</h2>
+<header>
+    <div class="logo">Lorem</div>
+</header>
 
-<form action="/register" method="post">
+<div class="login-wrapper">
 
-    <input type="text" name="username" placeholder="Username" required>
-    <br><br>
+    <div class="login-box">
 
-    <input type="email" name="email" placeholder="Email" required>
-    <br><br>
+        <h2>Create Account</h2>
 
-    <input type="text" name="phoneNumber" placeholder="Phone Number">
-    <br><br>
+        <form action="/register" method="post">
 
-    <input type="password" name="password" placeholder="Password" required>
-    <br><br>
+            <input type="text" name="username" placeholder="Username" required>
 
-    <button type="submit">Create Account</button>
+            <input type="email" name="email" placeholder="Email" required>
 
-</form>
+            <input type="text" name="phoneNumber" placeholder="Phone Number">
 
-<br>
+            <input type="password" name="password" placeholder="Password" required>
 
-<p>Already have an account?</p>
-<a href="/logincustomer">Login</a>
+            <button type="submit">Create Account</button>
+
+        </form>
+<p th:if="${error}" style="color:red;">
+    <span th:text="${error}"></span>
+</p>
+        <p style="margin-top:10px;">Already have an account?</p>
+        <a href="/logincustomer" style="color:#00ffcc;">Login</a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

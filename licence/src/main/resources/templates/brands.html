@@ -1,55 +1,215 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Brands</title>
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ffcc;
+            --bg-dark: #021d14;
+            --glass: rgba(255, 255, 255, 0.06);
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #021d14, #033d2b);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ===== NAV ===== */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* ===== TITLE ===== */
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* ===== FORM ===== */
+        .form-box {
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0, 255, 200, 0.1);
+        }
+
+        .form-box h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== TABLE ===== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: rgba(0, 255, 200, 0.15);
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* ===== DELETE BUTTON ===== */
+        .delete-btn {
+            background: red;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            table {
+                min-width: 600px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
-    <a href="/products">Manage Products</a>
-    <h2>Manage Brands</h2>
 
-    <!-- Add Brand Form -->
-    <h3>Add Brand</h3>
-    <form action="/catalogmanager/dashboard" method="post">
-        <input type="text" name="name" placeholder="Brandname" required>
-        
-         <select name="sexName">
-    <option th:each="sex : ${sexList}"
-            th:value="${sex.name}"
-            th:text="${sex.name}">
-    </option>
-  </select>
-        <button type="submit">Confirm</button>
-    </form>
+<div class="container">
 
-    <hr>
+    <!-- NAV -->
+    <div class="top-nav">
+       
+        <a href="/products">📦 Manage Products</a>
+    </div>
 
-    <!-- Users List -->
-    <table>
-        <thead>
-            <tr>
-                <th>BrandName</th>
-                <th>SexName</th>
-               
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="brand : ${brands}">
-                <td th:text="${brand.name}"></td>
-                <td th:text="${brand.sexName.name}"></td>
-              
-                <td>
-                    <form th:action="@{'/catalogmanager/dashboard/' + ${brand.id}}" method="post">
-                        <button type="submit">Delete</button>
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- TITLE -->
+    <h2>🏷️ Manage Brands</h2>
+
+    <!-- FORM -->
+    <div class="form-box">
+        <h3>Add Brand</h3>
+
+        <form action="/catalogmanager/dashboard" method="post">
+            <input type="text" name="name" placeholder="Brand name" required>
+
+            <select name="sexName">
+                <option th:each="sex : ${sexList}"
+                        th:value="${sex.name}"
+                        th:text="${sex.name}">
+                </option>
+            </select>
+
+            <button type="submit">➕ Add Brand</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Brand Name</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="brand : ${brands}">
+                    <td th:text="${brand.name}"></td>
+                    <td th:text="${brand.sexName.name}"></td>
+
+                    <td>
+                        <form th:action="@{'/catalogmanager/dashboard/' + ${brand.id}}" method="post">
+                            <button type="submit" class="delete-btn">🗑 Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
 
 </body>
-
 </html>

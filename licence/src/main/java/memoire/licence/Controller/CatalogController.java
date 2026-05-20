@@ -4,13 +4,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+import memoire.licence.Service.CatalogService;
 import memoire.licence.model.Brand;
 import memoire.licence.model.Product;
-import memoire.licence.Service.CatalogService;
 
 @Controller
 public class CatalogController {
@@ -21,36 +19,41 @@ public class CatalogController {
         this.catalogService = catalogService;
     }
 
-    // صفحة الكاتالوج
+    // ================= CATALOG PAGE =================
+
     @GetMapping("/catalog")
     public String showCatalog(
             @RequestParam(required = false) String sex,
             @RequestParam(required = false) Long brandId,
             Model model) {
-
-        List<Brand> brands = List.of();
-        List<Product> products = List.of();
-
+        List<Brand> brands;
         if (sex != null && !sex.isEmpty()) {
             brands = catalogService.getBrandsBySex(sex);
+        } else {
+            brands = catalogService.getAllBrands();
         }
-
-        if (brandId != null) {
-            products = catalogService.getProductsByBrand(brandId);
-        }
-
+       List<Product> products;
+products = catalogService.filterProducts(sex, brandId);
         model.addAttribute("brands", brands);
         model.addAttribute("products", products);
         model.addAttribute("selectedSex", sex);
         model.addAttribute("selectedBrand", brandId);
-
         return "catalog";
     }
 
-    @GetMapping("/product/{id}")
-    public String productDetails(@PathVariable Long id, Model model) {
-        Product product = catalogService.getProductById(id);
-        model.addAttribute("product", product);
-        return "product-details";
-    }
+    // ================= PRODUCT DETAILS =================
+
+  @GetMapping("/product/{id}")
+public String productDetails(
+        @PathVariable Long id,
+        @RequestParam(required = false) String sex,
+        @RequestParam(required = false) Long brandId,
+        Model model) {
+    Product product = catalogService.getProductById(id);
+    model.addAttribute("product", product);
+    model.addAttribute("selectedSex", sex);
+    model.addAttribute("selectedBrand", brandId);
+    return "product-details";
+}
+
 }

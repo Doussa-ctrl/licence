@@ -1,36 +1,276 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Checkout</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* ================= RESET ================= */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#f2f2f2;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            font-family:'Montserrat', sans-serif;
+            color:#021d14;
+        }
+
+        /* ================= HEADER ================= */
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#003d2b;
+            padding:14px 25px;
+            color:white;
+            flex-wrap:wrap;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            color:white;
+            letter-spacing:1px;
+            font-family:'Aguafina Script', cursive;
+            font-size:40px;
+        }
+
+        nav{
+            display:flex;
+            gap:14px;
+            flex-wrap:wrap;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            position:relative;
+            padding:5px;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0%;
+            height:2px;
+            background:#00ffcc;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        nav a:hover{
+            color:#00ffcc;
+        }
+
+        /* ================= CHECKOUT ================= */
+
+        .checkout-container{
+            width:90%;
+            max-width:550px;
+            margin:50px auto;
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 6px 20px rgba(0,0,0,0.08);
+            border:2px solid #003d2b;
+        }
+
+        .checkout-container:hover{
+            border-color:#00ffcc;
+            box-shadow:0 0 15px #00ffcc;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#003d2b;
+            font-family:'Aguafina Script', cursive;
+            font-size:45px;
+        }
+
+        .error{
+            color:red;
+            text-align:center;
+            margin-bottom:15px;
+            font-weight:bold;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:14px;
+            margin-bottom:18px;
+            border-radius:10px;
+            border:1px solid #ccc;
+            outline:none;
+            transition:0.3s;
+            font-size:15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border-color:#003d2b;
+            box-shadow:0 0 8px rgba(0,61,43,0.3);
+        }
+
+        textarea{
+            resize:none;
+            height:120px;
+        }
+
+        .checkout-btn{
+            width:100%;
+            background:#003d2b;
+            color:white;
+            border:none;
+            padding:14px;
+            border-radius:10px;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .checkout-btn:hover{
+            background:#00ffcc;
+            color:#021d14;
+            transform:scale(1.02);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            margin-top:auto;
+            background:#003d2b;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:20px;
+            font-family:'Aguafina Script', cursive;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:480px){
+
+            .checkout-container{
+                width:95%;
+                padding:25px;
+            }
+
+            h2{
+                font-size:36px;
+            }
+
+            nav{
+                justify-content:center;
+                width:100%;
+                margin-top:10px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-    <a href="/profile">Profile</a>
-<a href="/lorem">Home</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-<a href="/cart">cart</a>
-   <h2>Checkout 🧾</h2>
 
-<p th:if="${error}" style="color:red;" th:text="${error}"></p>
+    <!-- ================= HEADER ================= -->
 
-<form th:action="@{/checkout/place}" method="post">
+    <header>
 
-    <input type="text" name="fullName" placeholder="Full Name" required><br><br>
-    <input type="text" name="phone" placeholder="Phone" required><br><br>
-    <textarea name="address" placeholder="Address" required></textarea><br><br>
+        <div class="logo">Lorem</div>
 
-    <select name="paymentMethod">
-        <option value="CASH">Cash on Delivery</option>
-        <option value="PAYPAL">PayPal</option>
-    </select><br><br>
+        <nav>
+            <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">Orders</a>
+            <a th:href="@{/contact}">CONTACT</a>
+               <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+        </nav>
 
-    <button type="submit">Place Order</button>
+    </header>
 
-</form>
+    <!-- ================= CHECKOUT ================= -->
+
+    <div class="checkout-container">
+
+        <h2>Checkout 🧾</h2>
+
+        <p th:if="${error}"
+           class="error"
+           th:text="${error}">
+        </p>
+
+        <form th:action="@{/checkout/place}" method="post">
+
+            <input type="text"
+                   name="fullName"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="text"
+                   name="phone"
+                   placeholder="Phone"
+                   required>
+
+           <textarea name="address"
+          placeholder="Address"
+          required></textarea>
+
+            <select name="paymentMethod">
+
+                <option value="CASH">
+                    Cash on Delivery
+                </option>
+
+              
+
+            </select>
+
+            <button type="submit"
+                    class="checkout-btn">
+
+                Place Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        © 2026 Lorem - All Rights Reserved
+    </footer>
+
 </body>
+
 </html>

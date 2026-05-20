@@ -1,83 +1,246 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Products</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Products</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #00ffcc;
+    --bg-dark: #021d14;
+    --glass: rgba(255, 255, 255, 0.06);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #021d14, #033d2b);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* ===== NAV ===== */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+a:hover {
+    background: var(--primary);
+    color: var(--bg-dark);
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* ===== FORM BOX ===== */
+.form-box {
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.1);
+}
+
+.form-box h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+/* ===== INPUT ===== */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--bg-dark);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+    background: rgba(0, 255, 200, 0.15);
+    color: var(--primary);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ===== DELETE BUTTON ===== */
+.delete-btn {
+    background: red;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    table {
+        min-width: 600px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-<h2>Product Management</h2>
-<a th:href="@{/catalogmanager/dashboard}">
-    <button type="button">Back</button>
-</a>
+<div class="container">
 
-<!-- ➕ ADD PRODUCT -->
-<form action="/products" method="post">
+    <!-- NAV -->
+    <div class="top-nav">
+        <a th:href="@{/catalogmanager/dashboard}">⬅ Back</a>
+    </div>
 
-    <input type="text" name="name" placeholder="Name">
-    <input type="number" name="price" placeholder="Price">
-    <input type="number" name="stock" placeholder="Stock">
+    <!-- TITLE -->
+    <h2>📦 Product Management</h2>
 
-    <!-- 🔥 BRAND SELECT -->
-    <select name="brandId">
+    <!-- ADD PRODUCT -->
+    <div class="form-box">
+        <h3>Add Product</h3>
 
-        <option th:each="b : ${brandList}"
-                th:value="${b.id}"
-              th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}"></option>
-      
+        <form action="/products" method="post">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="number" name="price" placeholder="Price" required>
+            <input type="number" name="stock" placeholder="Stock" required>
 
-    </select>
+            <select name="brandId">
+                <option th:each="b : ${brandList}"
+                        th:value="${b.id}"
+                        th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}">
+                </option>
+            </select>
 
-    <button>Add</button>
-</form>
-
-<hr>
-<form method="get" action="/products">
-
-  
-<select name="brandId">
-
-    <option value="" th:selected="${brandId == null}">All Brands</option>
-
-    <option th:each="b : ${brandList}"
-            th:value="${b.id}"
-            th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}"
-            th:selected="${b.id == brandId}">
-    </option>
-
-</select>
-
-    <button type="submit">Filter</button>
-</form>
-<!-- 📄 TABLE -->
-<table border="1">
-
-<tr>
-    <th>Name</th>
-    <th>Price</th>
-    <th>Stock</th>
-    <th>Brand</th>
-  
-</tr>
-
-<tr th:each="p : ${products}">
-
-    <td th:text="${p.name}"></td>
-    <td th:text="${p.price}"></td>
-    <td th:text="${p.stock}"></td>
-
-    <!-- 🔥 brand id + name -->
-<td th:text="${p.brand.sexName.name + ' - ' + p.brand.name}"></td>
-    <td>
-        <form th:action="@{'/products/' + ${p.id}}" method="post">
-            <button>Delete</button>
+            <button type="submit">➕ Add Product</button>
         </form>
-    </td>
+    </div>
 
-</tr>
+    <!-- FILTER -->
+    <div class="form-box">
+        <h3>Filter by Brand</h3>
 
-</table>
+        <form method="get" action="/products">
+            <select name="brandId">
+                <option value="" th:selected="${brandId == null}">All Brands</option>
+
+                <option th:each="b : ${brandList}"
+                        th:value="${b.id}"
+                        th:text="${b.sexName != null ? b.sexName.name + ' - ' + b.name : b.name}"
+                        th:selected="${b.id == brandId}">
+                </option>
+            </select>
+
+            <button type="submit">Filter</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Brand</th>
+                    <th>Action</th>
+                     <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="p : ${products}">
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${p.price}+'DZD'"></td>
+                    <td th:text="${p.stock}"></td>
+                    <td th:text="${p.brand.sexName.name + ' - ' + p.brand.name}"></td>
+<td><a th:href="@{'/products/edit/' + ${p.id}}" class="edit-btn">
+    ✏ Edit
+</a></td>
+                    <td>
+                        <form th:action="@{'/products/' + ${p.id}}" method="post">
+                            <button class="delete-btn">🗑 Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
 
 </body>
 </html>

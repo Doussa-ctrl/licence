@@ -33,11 +33,20 @@ public class AdminController {
     }
 
     // Add user
-    @PostMapping("/users")
-    public String addUser(User user) {
-        userService.addUser(user);
-        return "redirect:/users";
+   @PostMapping("/users")
+public String addUser(User user, Model model) {
+
+    User savedUser = userService.addUser(user);
+
+    if (savedUser == null) {
+
+        model.addAttribute("error", "Username already exists!");
+
+        return "users";
     }
+
+    return "redirect:/users";
+}
 
     // Delete user
     @PostMapping("/users/{id}")

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#00ffcc;
+    --bg-dark:#021d14;
+    --glass:rgba(255,255,255,0.06);
+}
+
+/* ===== BODY ===== */
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#021d14,#033d2b);
+    color:white;
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:100%;
+    max-width:600px;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 0 20px rgba(0,255,200,0.15);
+}
+
+/* ===== TITLE ===== */
+h2{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:30px;
+    font-size:30px;
+}
+
+/* ===== LABEL ===== */
+.label-title{
+    margin-bottom:8px;
+    margin-top:15px;
+    color:var(--primary);
+    font-weight:bold;
+    font-size:17px;
+}
+
+/* ===== INPUT ===== */
+input{
+    width:100%;
+    padding:13px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    margin-bottom:10px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+}
+
+/* ===== BUTTON ===== */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:var(--bg-dark);
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+    transform:scale(1.03);
+}
+/* ===== BACK BUTTON ===== */
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 16px;
+    border-radius:10px;
+    border:1px solid var(--primary);
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:var(--primary);
+    color:var(--bg-dark);
+}
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+    .container{
+        padding:25px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+    input,
+    button{
+        font-size:14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<a th:href="@{/products}" class="back-btn">
+    ⬅ Back
+</a>
+    <h2>✏ Edit Product</h2>
+
+    <form th:action="@{'/products/update/' + ${product.id}}" method="post">
+
+        <p class="label-title">Product Name</p>
+        <input type="text"
+               name="name"
+               th:value="${product.name}">
+
+        <p class="label-title">Price</p>
+        <input type="number"
+               name="price"
+               th:value="${product.price}">
+
+        <p class="label-title">Stock</p>
+        <input type="number"
+               name="stock"
+               th:value="${product.stock}">
+
+        <button type="submit">
+            💾 Save Changes
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

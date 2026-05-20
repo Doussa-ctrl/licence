@@ -2,88 +2,302 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Product Details</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
 
-    <!-- Model Viewer -->
-    <script type="module"
-        src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-    </script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Aguafina+Script&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            padding: 20px;
-        }
+<script type="module"
+src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+</script>
 
-        .price {
-            color: green;
-            font-size: 20px;
-        }
+<style>
+    .product-box h2{
+    font-family: 'Aguafina Script', cursive;
+   
+    color: #003d2b;
+     font-size:40px;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003d2b;
+    padding: 14px 25px;
+    color: white;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
 
-        .viewer {
-            margin-top: 30px;
-        }
- @media (min-width: 768px) {
-            #arBtn {
-                display: none;
-            }
-        }
-       
-        
-    </style>
+.logo {
+    font-family: 'Aguafina Script', cursive;
+    font-size: 40px;
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+    padding: 5px;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #00ffcc;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+/* ================= BASIC ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f2f2f2;
+    color:#021d14;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+   
+}
+
+/* ================= HEADER ================= */
+
+
+
+
+
+
+
+/* ================= BACK BUTTON ================= */
+.back-btn{
+    display:inline-block;
+    margin:15px;
+    background:#003d2b;
+    color:white;
+    padding:6px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:20px;
+    width:max-content;
+       font-family: 'Aguafina Script', cursive;
+}
+
+.back-btn:hover{
+    background:#00ffcc;
+    color:#021d14;
+}
+
+/* ================= PRODUCT BOX ================= */
+.product-box{
+    width:95%;
+    max-width:900px;
+    margin:auto;
+    background-color:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* TOP */
+.product-top{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+/* IMAGE */
+.product-img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* INFO */
+.product-info h2{
+   
+    color:black;
+    margin-bottom:10px;
+       font-family: 'Aguafina Script', cursive;
+}
+
+.price{
+    font-size:30px;
+    color:black;
+   
+       font-family: 'Aguafina Script', cursive;
+}
+
+/* DESCRIPTION */
+.desc{
+    margin-top:20px;
+    font-size:30px;
+    color:grey;
+    line-height:1.6;
+    font-family:  'Montserrat', sans-serif;
+    text-align:center;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+    
+}
+
+/* 3D */
+.viewer{
+    margin-top:25px;
+}
+
+model-viewer{
+    width:100%;
+    height:400px;
+}
+
+/* BUTTONS */
+button{
+    margin-top:10px;
+    padding:10px 18px;
+    background:#003d2b;
+    color:white;
+    border:none;
+    border-radius:16px;
+    cursor:pointer;
+       font-family: 'Aguafina Script', cursive;
+       font-size: 20px;
+}
+
+button:hover{
+    background:#00ffcc;
+    color:#021d14;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#003d2b;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:auto;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+ header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+    .product-top{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .product-img{
+        width:100%;
+        height:auto;
+    }
+}
+
+</style>
 </head>
 
 <body>
-<a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-<p class="price">
-<h2 th:text="${product.name}"></h2>
- 
-    Price: <span th:text="${product.price}"></span>
-</p>
 
-<p th:text="${product.description}"></p>
+<!-- HEADER -->
+<header>
+    <div class="logo">Lorem</div>
 
-<!-- 🟦 صورة -->
-<img th:if="${product.img != null}"
-     th:src="@{${product.img}}"
-     width="250">
+    <nav>
+        <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+                <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+    </nav>
+</header>
 
-<!-- 🟣 3D + AR -->
-<div class="viewer">
+<!-- BACK -->
+<button onclick="history.back()" class="back-btn">
+    ⬅ Back
+</button>
 
-    <model-viewer
-        th:src="@{${product.file3D}}"
-        ar
-        ar-modes="scene-viewer webxr quick-look"
-        auto-rotate
-        camera-controls
-        style="width:400px; height:400px;">
+<!-- PRODUCT -->
+<div class="product-box" style="text-align:center;">
 
-        <!-- 📱 زر AR -->
-        <button slot="ar-button" id="arBtn" style="
-            padding:10px 20px;
-            background:green;
-            color:white;
-            border:none;
-            border-radius:8px;
-            cursor:pointer;
-        ">
-            👁 View in AR
-        </button>
+    <!-- IMAGE -->
+    <img th:if="${product.img != null}"
+         th:src="@{${product.img}}"
+         class="product-img"
+         style="margin:auto;display:block;">
 
-    </model-viewer>
-<a th:href="@{'/reviews/product/' + ${product.id}}">
-    <button>⭐ View Reviews</button>
-</a>
+    <!-- NAME -->
+    <h2 th:text="${product.name}" style="margin-top:15px;"></h2>
+
+    <!-- PRICE -->
+    <p class="price">💰 <span th:text="${product.price}+'DZD'"></span></p>
+
+    <!-- DESCRIPTION -->
+    <p class="desc" th:text="${product.description}"></p>
+
+     <div class="viewer">
+
+        <model-viewer
+            th:src="@{${product.file3D}}"
+            ar
+            auto-rotate
+            camera-controls>
+
+            <button slot="ar-button">
+                👁 View in AR
+            </button>
+
+        </model-viewer>
+
+    </div>
 </div>
+
+   
+   
+
+    <a th:href="@{'/reviews/product/' + ${product.id}}">
+        <button>⭐ View Reviews</button>
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

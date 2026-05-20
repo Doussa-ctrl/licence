@@ -1,41 +1,245 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Orders</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= BASIC ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f2f2;
+            color: #021d14;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+           
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #003d2b;
+            padding: 14px 25px;
+            color: white;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-family: 'Aguafina Script', cursive;
+            font-size: 40px;
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            padding: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: #00ffcc;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #00ffcc;
+        }
+
+        /* ================= TITLE ================= */
+        .orders-title {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .orders-title h2 {
+            font-size: 40px;
+            color: #003d2b;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        /* ================= TABLE ================= */
+        .orders-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #003d2b;
+            color: white;
+            padding: 14px;
+            font-size: 30px;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        td {
+            text-align: center;
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 20px;
+           font-family: 'Montserrat', sans-serif;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+            transition: 0.3s;
+        }
+
+        /* ================= BUTTON ================= */
+        .view-btn {
+            background: #003d2b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Aguafina Script', cursive;
+            font-size: 20px;
+        }
+
+        .view-btn:hover {
+            background: #00ffcc;
+            color: #021d14;
+            transform: scale(1.05);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #003d2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 20px;
+            font-family: 'Aguafina Script', cursive;
+        }
+
+        /* ================= MOBILE ================= */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .orders-title h2 {
+                font-size: 28px;
+            }
+
+            table {
+                min-width: 700px;
+            }
+        }
+    </style>
 </head>
+
 <body>
- <a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
 
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-<table border="1">
-<tr>
-    <th>ID</th>
-    <th>Total</th>
-    <th>Payment</th>
-    <th>Status</th>
-    <th>Date</th>
-</tr>
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="logo">Lorem</div>
 
-<tr th:each="order : ${orders}">
-    <td th:text="${order.id}"></td>
-    <td th:text="${order.total}"></td>
-    <td th:text="${order.paymentMethod}"></td>
-    <td th:text="${order.status}"></td>
+    <nav>
+         <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+           
+            <a th:href="@{/contact}">CONTACT</a>
+             <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+    </nav>
+</header>
 
-    <!-- 🕒 وقت جميل -->
-    <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}"></td>
-    <td>
-    <a th:href="@{'/orders/' + ${order.id}}">
-        <button>View Details</button>
-    </a>
-</td>
-</tr>
+<!-- ================= TITLE ================= -->
+<section class="orders-title">
+    <h2>My Orders 📦</h2>
+</section>
+
+<!-- ================= TABLE ================= -->
+<section class="orders-container">
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Total</th>
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.total}+'DZD'"></td>
+        <td th:text="${order.paymentMethod}"></td>
+        <td th:text="${order.status}"></td>
+        <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}"></td>
+
+        <td>
+            <a th:href="@{'/orders/' + ${order.id}}">
+                <button class="view-btn">View Details</button>
+            </a>
+        </td>
+    </tr>
 </table>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

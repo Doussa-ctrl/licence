@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Edit Product</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#00ffcc;
+    --bg-dark:#021d14;
+    --glass:rgba(255,255,255,0.06);
+}
+
+/* ===== BODY ===== */
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#021d14,#033d2b);
+    color:white;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    max-width:700px;
+    margin:auto;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 20px rgba(0,255,200,0.15);
+}
+
+/* ===== TITLE ===== */
+h2{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+/* ===== LABEL ===== */
+.label-title{
+    text-align:center;
+    margin-top:15px;
+    margin-bottom:8px;
+    color:black;
+    font-weight:bold;
+    font-size:20px ;
+}
+/* ===== INPUTS ===== */
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    margin-bottom:18px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+}
+
+/* ===== FILE INPUT ===== */
+input[type="file"]{
+    cursor:pointer;
+}
+
+/* ===== TEXTAREA ===== */
+textarea{
+    resize:none;
+}
+
+/* ===== IMAGE ===== */
+img{
+    width:130px;
+    height:130px;
+    object-fit:cover;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.2);
+    margin-bottom:15px;
+    transition:0.3s;
+}
+
+img:hover{
+    transform:scale(1.05);
+}
+
+/* ===== BUTTON ===== */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:var(--bg-dark);
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+    transform:scale(1.03);
+}
+/* ===== CUSTOM FILE INPUT ===== */
+.file-input{
+    display:none;
+}
+
+.file-label{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:var(--primary);
+    text-align:center;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.file-label:hover{
+    background:var(--primary);
+    color:var(--bg-dark);
+    transform:scale(1.02);
+}
+
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    img{
+        width:100px;
+        height:100px;
+    }
+
+    input,
+    textarea,
+    button{
+        font-size:14px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Product</h2>
+
+    <form th:action="@{/marketing/product/update}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <input type="hidden"
+               name="id"
+               th:value="${product.id}">
+<!-- NAME -->
+<p class="label-title">Product Name</p>
+<input type="text"
+       name="name"
+       th:value="${product.name}" />
+
+<!-- PRICE -->
+<p class="label-title">Price</p>
+<input type="number"
+       name="price"
+       step="0.01"
+       th:value="${product.price}" />
+       <p class="label-title">Current Details Image</p>
+
+<img id="imgPreview" th:src="@{${product.img}}" />
+
+<label class="file-label">
+    📁 Choose Details Image
+    <input type="file" name="img" class="file-input" onchange="previewImage(event, 'imgPreview')">
+</label>
+<p class="label-title">Current Catalog Image</p>
+
+<img id="imgCataPreview" th:src="@{${product.imgcata}}" />
+
+<label class="file-label">
+    🖼 Choose Catalog Image
+    <input type="file" name="imgcata" class="file-input" onchange="previewImage(event, 'imgCataPreview')">
+</label>
+
+<p class="label-title">3D File Path</p>
+
+<div id="file3dPath" style="color:#00ffcc;margin-bottom:10px;">
+    [[${product.file3D}]]
+</div>
+
+<label class="file-label">
+    🧊 Choose 3D File
+    <input type="file"
+           name="file3D"
+           class="file-input"
+           onchange="preview3DName(event)">
+</label>
+
+<p class="label-title">description</p>
+        <textarea name="description"
+                  rows="5"
+                  th:text="${product.description}">
+        </textarea>
+
+        <button type="submit">
+            💾 Save Changes
+        </button>
+
+    </form>
+
+</div>
+<script>
+function previewImage(event, imgId) {
+    const input = event.target;
+    const file = input.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById(imgId).src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    }
+}
+function preview3DName(event) {
+    const file = event.target.files[0];
+
+    if (file) {
+        document.getElementById("file3dPath").textContent = file.name;
+    }
+}
+</script>
+</body>
+</html>

@@ -1,22 +1,335 @@
 <!DOCTYPE html>
-<html  xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* ================= RESET ================= */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#f2f2f2;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            font-family:'Montserrat', sans-serif;
+            color:#021d14;
+        }
+
+        /* ================= HEADER ================= */
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#003d2b;
+            padding:14px 25px;
+            color:white;
+            flex-wrap:wrap;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            color:white;
+            letter-spacing:1px;
+            font-family:'Aguafina Script', cursive;
+            font-size:40px;
+        }
+
+        nav{
+            display:flex;
+            gap:14px;
+            flex-wrap:wrap;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            position:relative;
+            padding:5px;
+        }
+
+        nav a::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0%;
+            height:2px;
+            background:#00ffcc;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        nav a:hover{
+            color:#00ffcc;
+        }
+
+        /* ================= HOME CONTENT ================= */
+
+        .home-container{
+            width:90%;
+            max-width:900px;
+            margin:60px auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 6px 20px rgba(0,0,0,0.08);
+            border:2px solid #003d2b;
+            text-align:center;
+        }
+
+        .home-container:hover{
+            border-color:#00ffcc;
+            box-shadow:0 0 15px #00ffcc;
+        }
+
+        h1{
+            font-family:'Aguafina Script', cursive;
+            font-size:60px;
+            color:#003d2b;
+            margin-bottom:15px;
+        }
+
+        p{
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        .home-buttons{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .home-btn{
+            background:#003d2b;
+            color:white;
+            padding:12px 18px;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .home-btn:hover{
+            background:#00ffcc;
+            color:#021d14;
+            transform:scale(1.05);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            margin-top:auto;
+            background:#003d2b;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:20px;
+            font-family:'Aguafina Script', cursive;
+        }
+.home-section{
+    width:90%;
+    max-width:1000px;
+    margin:60px auto;
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    margin-bottom:60px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    border:2px solid #003d2b;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.row:hover{
+    border-color:#00ffcc;
+    box-shadow:0 0 15px #00ffcc;
+}
+
+.row img{
+    width:45%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.text{
+    width:50%;
+}
+
+.text h2{
+    color:#003d2b;
+    margin-bottom:15px;
+}
+
+.text p{
+    font-size:16px;
+    line-height:1.6;
+}
+
+/* reverse layout */
+.reverse{
+    flex-direction:row-reverse;
+}
+.hero-section{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.hero-section h1{
+    font-family:'Aguafina Script', cursive;
+    font-size:60px;
+    color:#003d2b;
+    margin:0;
+}
+.chatbot-btn{
+    background:#003d2b;
+    color:white;
+    padding:10px 16px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.chatbot-btn:hover{
+    background:#00ffcc;
+    color:#021d14;
+    transform:scale(1.05);
+}
+/* mobile */
+        /* ================= MOBILE ================= */
+
+        @media(max-width:480px){
+  .hero-section h1{
+        font-size:40px;
+    }
+           
+
+            .home-container{
+                padding:25px;
+            }
+
+            nav{
+                justify-content:center;
+                width:100%;
+                margin-top:10px;
+            }
+              .row{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .row img,
+    .text{
+        width:100%;
+    }
+        }
+
+    </style>
 </head>
+
 <body>
-    <a href="/profile">Profile</a>
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
 
+    <!-- ================= HEADER ================= -->
 
+    <header>
 
+        <div class="logo">Lorem</div>
 
+        <nav>
+         
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+         <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+        </nav>
+
+    </header>
+ <div class="hero-section">
+
+    <h1>Welcome to Our Store</h1>
+
+    <a href="/chatt" class="chatbot-btn">💬 Chat Bot</a>
+
+</div>
+    <!-- ================= HOME ================= -->
+
+   <div class="home-section">
+
+    <!-- Section 1: Image Left / Text Right -->
+    <div class="row">
+        <img src="/image/lorem1.png" alt="img1">
+
+        <div class="text">
+          
+            <p> Discover our curated collection of premium watches
+ crafted to perfection for every style and occasion. 
+From classic designs to modern innovations, find the 
+timepiece that reflects your personality and elevates 
+your look.</p>
+        </div>
+    </div>
+
+    <!-- Section 2: Text Left / Image Right -->
+    <div class="row reverse">
+        <img src="/image/lorem2.png" alt="img2">
+
+        <div class="text">
+           
+            <p>Experience Craftsmanship: Each watch is meticulously 
+designed with precision, combining timeless aesthetics
+ with modern technology.For Every Moment: Whether it’s a formal event, a casual 
+outing, or a special gift, our watches make every second
+ memorable.Your Style, Your Statement: Choose from a wide range of
+ designs that express your individuality and sophistication.
+Timeless Style. Unmatched Quality. Your Watch Awaits.</p>
+        </div>
+    </div>
+
+</div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        © 2026 Lorem - All Rights Reserved
+    </footer>
 
 </body>
+
 </html>

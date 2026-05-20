@@ -18,36 +18,44 @@ public class UserService {
     private UserRepository userRepository;
 
     // Get all users except customers
-    public List<User> getAllNonCustomerUsers() {
-        return userRepository.findAll()
-                .stream()
-                .filter(u -> !Objects.equals(u.getRole(), "Customer"))
-                .collect(Collectors.toList());
+ public List<User> getAllNonCustomerUsers() {
+
+    return userRepository.findAll()
+            .stream()
+            .filter(u -> !Objects.equals(u.getRole(), "Customer"))
+            .filter(User::isActive)
+            .collect(Collectors.toList());
+}
+   public void deleteUser(Long id) {
+    User user = userRepository.findById(id).orElseThrow();
+    user.setActive(false); // كل المستخدمين بدون حذف حقيقي
+    userRepository.save(user);
+}
+   public User addUser(User user) {
+
+    // 🔥 التحقق إذا username موجود
+    if (userRepository.existsByUsername(user.getUsername())) {
+        return null;
     }
 
-    // Add new user
-    public User addUser(User user) {
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+    user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+    user.setActive(true);
 
     return userRepository.save(user);
-    }
-
-    // Delete user
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
-    }
-    public List<User> getUsersByRole(String role) {
-    return userRepository.findByRole(role);
+}
+  public List<User> getUsersByRole(String role) {
+    return userRepository.findByRoleAndActiveTrue(role);
 }
  
 public User login(String username, String password) {
-
     User user = userRepository.findByUsername(username);
-
-    if (user != null && passwordEncoder.matches(password, user.getPassword())) {
+    if (user != null
+        && user.isActive()
+        && passwordEncoder.matches(password, user.getPassword())
+    ) {
         return user;
     }
-
     return null;
 }
 
@@ -55,16 +63,21 @@ public User login(String username, String password) {
    @Autowired
 private PasswordEncoder passwordEncoder;
 
-public void register(User user) {
-    user.setRole("Customer");
+public boolean register(User user) {
 
-   
+    if (userRepository.existsByUsername(user.getUsername())) {
+        return false; // username موجود
+    }
+
+    user.setRole("Customer");
     user.setPassword(passwordEncoder.encode(user.getPassword()));
 
     userRepository.save(user);
+
+    return true;
 }
 
-    // Login Customer
+    
   
 public User loginCustomer(String username, String password) {
 

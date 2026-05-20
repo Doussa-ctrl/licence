@@ -3,36 +3,250 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Wishlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+<style>
+/* ================= BASIC ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  
+}
 
-   <body>
-    <a href="/lorem">home</a>
-     <a href="/profile">Profile</a>
-<a href="/catalog">Catalog</a>
+body {
+    background: #f2f2f2;
+    color: #021d14;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
-<a href="/orders">Orders</a>
-<a href="/cart">Cart</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
- <div th:each="item : ${wishlist}" >
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003d2b;
+    padding: 14px 25px;
+    color: white;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.logo {
+  
+     font-family: 'Aguafina Script', cursive;
+    font-size: 40px;
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    padding: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #00ffcc;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+/* ================= TITLE ================= */
+.wishlist-title {
+    text-align: center;
+    padding: 25px 10px;
+   
+}
+
+.wishlist-title h2 {
+    font-size: 40px;
+    color: #003d2b;
+    font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= GRID ================= */
+.wishlist-container {
+    width: 100%;
+    max-width: 800px;   /* باش يسع زوج كارد */
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 👈 زوج في السطر */
+    gap: 20px;
+    padding: 20px;
+
+    justify-items: center; /* توسيط الكارد */
+}
+
+/* ================= CARD ================= */
+.card {
+    width: 100%;        /* يتبع grid */
+    max-width: 320px;   /* حجم جميل */
+    border: 2px solid #003d2b;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+     border: 2px solid #00ffcc;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+/* ================= IMAGE ================= */
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* ================= TEXT ================= */
+.card h3 {
+    margin: 10px 0;
+    font-size: 30px;
+    font-family: 'Aguafina Script', cursive;
+}
+
+.card p {
+    color: #003d2b;
+    font-weight: bold;
+    margin-bottom: 10px;
+     font-size: 20px;
+    font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= BUTTON ================= */
+.remove-btn {
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: darkred;
+    transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #003d2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 20px;
+    font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .wishlist-title h2 {
+        font-size: 26px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Lorem</div>
+    <nav>
+       <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+               <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+    </nav>
+</header>
+
+<!-- TITLE -->
+<section class="wishlist-title">
+    <h2>My Wishlist ❤️</h2>
+</section>
+
+<!-- PRODUCTS -->
+<section class="wishlist-container">
 
     
-    <img th:src="@{${item.product.img}}" width="150">
+    <div class="card" 
+     th:each="item : ${wishlist}"
+>
+        
+       <img th:src="@{${item.product.img}}">
 
-    
-    <h3 th:text="${item.product.name}"></h3>
-
-    
-    <p th:text="${item.product.price} + ' DA'"></p>
-    
-    
-    <form action="/remove-from-wishlist" method="post">
-        <input type="hidden" name="productId" th:value="${item.product.id}">
-        <button type="submit">❌ Remove</button>
-    </form>
-
+<!-- إذا المنتج غير متوفر -->
+<div th:if="${!item.product.active}" class="badge">
+    ❌ Not Available
 </div>
+        <h3 th:text="${item.product.name}"></h3>
 
+<p th:text="${item.product.price} + ' DZD'"></p>
+
+<p th:if="${!item.product.active}" style="color:red;">
+    This product is no longer available
+</p>
+        
+
+        <form action="/remove-from-wishlist" method="post">
+            <input type="hidden" name="productId" th:value="${item.product.id}">
+            <button class="remove-btn">❌ Remove</button>
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

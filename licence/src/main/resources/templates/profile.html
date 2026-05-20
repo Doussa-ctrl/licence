@@ -1,56 +1,258 @@
+
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+    <style>
+/* ================= BASIC ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   
+}
+
+body {
+    background: #f2f2f2;
+    color: #021d14;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003d2b;
+    padding: 14px 25px;
+    color: white;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.logo {
+   
+   
+  font-family: 'Aguafina Script', cursive;
+    font-size: 40px;
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    padding: 5px;
+font-family: 'Montserrat', sans-serif;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #00ffcc;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+/* ================= TITLE ================= */
+.profile-title {
+    text-align: center;
+    padding: 25px 10px;
+   
+}
+
+.profile-title h2 {
+    font-size: 40px;
+    color: #003d2b;
+     font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= PROFILE CARD ================= */
+.profile-container {
+    width: 95%;
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    text-align: center;
+     font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= IMAGE ================= */
+.profile-container img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px 0;
+    border: 4px solid #003d2b;
+}
+
+/* ================= TEXT ================= */
+.profile-container p {
+    margin: 10px 0;
+    font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ================= INPUTS ================= */
+input[type="password"],
+input[type="file"] {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* ================= BUTTON ================= */
+button {
+    background: #003d2b;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+     font-family: 'Aguafina Script', cursive;
+     font-size: 20px;
+}
+
+button:hover {
+    background: #00ffcc;
+    color: #021d14;
+    transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #003d2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 20px;
+     font-family: 'Aguafina Script', cursive;
+}
+.logout-btn {
+    background: #ff4d4d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff1a1a;
+    color: white;
+}
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .profile-title h2 {
+        font-size: 26px;
+    }
+
+    .profile-container {
+        width: 90%;
+    }
+}
+    </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
+<header>
+    <div class="logo">Lorem</div>
+    <nav>
+        <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+            <a th:href="@{/about}">ABOUT</a>
+             <a th:href="@{/logout}" class="logout-btn">LOGOUT</a>
+    </nav>
+</header>
 
-<a href="/cart">Cart</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/catalog">Catalog</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
-<p class="price">
-<h2 th:text="${product.name}"></h2>
- 
-   
-<h2>👤 My Profile</h2>
+<!-- TITLE -->
+<section class="profile-title">
+    <h2>My Profile 👤</h2>
+</section>
 
-<!-- صورة البروفايل -->
-<img th:src="${user.imageUrl != null ? user.imageUrl : '/images/default.png'}"
-     width="120"
-     height="120"
-     style="border-radius:50%; object-fit:cover;">
+<!-- PROFILE -->
+<section class="profile-container">
 
-<br><br>
+    <img th:src="${user.imageUrl != null ? user.imageUrl : '/images/default.png'}">
 
-<p><b>Name:</b> <span th:text="${user.username}"></span></p>
-<p><b>Email:</b> <span th:text="${user.email}"></span></p>
-<p><b>PhoneNumber:</b><span th:text="${user.phoneNumber}"></span></p>
-<h3>📷 Change Profile Picture</h3>
+    <p><b>Name:</b> <span th:text="${user.username}"></span></p>
+    <p><b>Email:</b> <span th:text="${user.email}"></span></p>
+    <p><b>Phone:</b> <span th:text="${user.phoneNumber}"></span></p>
 
-<form th:action="@{/profile/upload}" method="post" enctype="multipart/form-data">
+    <hr style="margin:20px 0;">
 
-    <input type="file" name="file" required>
+    <!-- Change Image -->
+    <h3>📷 Change Profile Picture</h3>
+    <form th:action="@{/profile/upload}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Upload</button>
+    </form>
 
-    <button type="submit">Upload</button>
+    <hr style="margin:20px 0;">
 
-</form>
-<h3>🔐 Change Password</h3>
+    <!-- Change Password -->
+    <h3>🔐 Change Password</h3>
+    <form th:action="@{/profile/change-password}" method="post">
+        <input type="password" name="oldPassword" placeholder="Old password" required>
+        <br><br>
+        <input type="password" name="newPassword" placeholder="New password" required>
+        <br><br>
+        <button type="submit">Change Password</button>
+    </form>
 
-<form th:action="@{/profile/change-password}" method="post">
+</section>
 
-    <input type="password" name="oldPassword" placeholder="Old password" required>
-    <br><br>
+<!-- FOOTER -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
-    <input type="password" name="newPassword" placeholder="New password" required>
-    <br><br>
-   
-    <button type="submit">Change Password</button>
-
-</form>
 </body>
 </html>

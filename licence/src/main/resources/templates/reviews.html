@@ -1,57 +1,244 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Reviews</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&display=swap" rel="stylesheet">
+
+<style>
+.back-btn{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    background: #003d2b;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.back-btn:hover{
+    background: #00ffcc;
+    color: #021d14;
+    transform: scale(1.05);
+}
+/* ================= BASIC ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f2f2f2;
+    color: #021d14;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ================= HEADER (SAME AS ORDERS) ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #003d2b;
+    padding: 14px 25px;
+    color: white;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-family: 'Aguafina Script', cursive;
+    font-size: 40px;
+}
+
+nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Montserrat', sans-serif;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: #00ffcc;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00ffcc;
+}
+
+/* ================= TITLE ================= */
+h2 {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 40px;
+    color: #003d2b;
+    font-family: 'Aguafina Script', cursive;
+}
+
+/* ================= FORM ================= */
+form {
+    width: 95%;
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+textarea, input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+ button {
+            background: #003d2b;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #00ffcc;
+            color: #021d14;
+            transform: scale(1.05);
+        }
+
+/* ================= REVIEWS ================= */
+.review {
+    width: 95%;
+    max-width: 800px;
+    margin: 15px auto;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #003d2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 20px;
+    font-family: 'Aguafina Script', cursive;
+}
+.stars{
+    font-size: 18px;
+    color: #ffb400;
+    margin-top: 5px;
+}
+/* ================= MOBILE FIX ================= */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+}
+
+</style>
 </head>
+
 <body>
- <a href="/lorem">home</a>
-     <a href="/profile">Profile</a>
-<a href="/catalog">Catalog</a>
-<a href="/wishlist">Wishlist</a>
-<a href="/orders">Orders</a>
-<a href="/cart">Cart</a>
-<a href="/about">About</a>
-<a href="/contact">Contact</a>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="logo">Lorem</div>
+
+    <nav>
+        <a th:href="@{/lorem}">HOME</a>
+            <a th:href="@{/catalog}">CATALOG</a>
+            <a th:href="@{/cart}">CART</a>
+            <a th:href="@{/wishlist}">WISHLIST</a>
+             <a th:href="@{/orders}">ORDERS</a>
+            <a th:href="@{/contact}">CONTACT</a>
+            <a th:href="@{/about}">ABOUT</a>
+            <a th:href="@{/profile}">PROFILE</a>
+    </nav>
+</header>
+
 <h2>Product Reviews ⭐</h2>
-
-<!-- Form -->
+<div style="text-align:center;">
+    <a th:href="@{'/product/' + ${productId}}">
+        <button type="button">⬅ Back</button>
+    </a>
+</div>
+<!-- FORM -->
 <form method="post" th:action="@{'/reviews/add/' + ${productId}}">
-
     <textarea name="comment" placeholder="Write your review..." required></textarea>
-
-    <br><br>
-
     <input type="number" name="rating" min="1" max="5" required>
-
-    <br><br>
-
     <button type="submit">Send</button>
 </form>
 
-<hr>
-
-<!-- Reviews List -->
-<div th:if="${#lists.isEmpty(reviews)}">
-    <p>No reviews yet 😢</p>
+<!-- REVIEWS -->
+<div th:if="${#lists.isEmpty(reviews)}" style="text-align:center; margin-top:20px;">
+    No reviews yet 😢
 </div>
 
-<div th:each="r : ${reviews}" style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+<div th:each="r : ${reviews}" class="review">
 
-     <p>
+    <p>
         <img th:src="${r.user.imageUrl != null ? r.user.imageUrl : '/images/default.png'}"
-             width="40"
-             height="40"
+             width="40" height="40"
              style="border-radius:50%; vertical-align:middle;">
         <b th:text="${r.user.username}"></b>
     </p>
+
     <p th:text="${r.comment}"></p>
-
-    <p>⭐ <span th:text="${r.rating}"></span></p>
-
-    <small th:text="${r.createdAt}"></small>
+   <div class="stars">
+    <span th:each="i : ${#numbers.sequence(1, r.rating)}">⭐</span>
+</div>
 
 </div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2026 Lorem - All Rights Reserved
+</footer>
 
 </body>
 </html>

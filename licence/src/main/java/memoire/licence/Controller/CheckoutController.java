@@ -4,8 +4,6 @@ import memoire.licence.Service.OrderService;
 
 import memoire.licence.model.User;
 
-
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -51,9 +49,6 @@ public String placeOrder(@RequestParam String fullName,
 
             return "redirect:/checkout/order/success";
         }
-      
-
-   
     } catch (RuntimeException e) {
 
         model.addAttribute("error", e.getMessage());

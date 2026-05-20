@@ -1,55 +1,196 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>Order Details</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Details</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    background: linear-gradient(to right, #021d14, #033d2b);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    color: #00ffcc;
+    margin-bottom: 25px;
+}
+
+/* ===== INFO ===== */
+.info {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.info p {
+    margin: 5px 0;
+}
+
+/* ===== BUTTON ===== */
+button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    margin: 5px;
+    font-weight: bold;
+    background: #00ffcc;
+    color: #021d14;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    background: rgba(0, 255, 200, 0.15);
+    color: #00ffcc;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== IMAGE ===== */
+img {
+    border-radius: 8px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        margin: auto;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+        margin: 0 auto;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 8px;
+    }
+
+    button {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+    }
+}
+</style>
+
 </head>
+
 <body>
-<a th:href="@{/delivery/orders}">
-    <button type="button">Back</button>
-</a>
-<h2>📦 Order Items</h2>
 
-<!-- INFO -->
-<p><b>Order ID:</b> <span th:text="${order.id}"></span></p>
-<p><b>Status:</b> <span th:text="${order.status}"></span></p>
-<p><b>Client:</b> <span th:text="${order.fullName}"></span></p>
+<div class="container">
 
-<hr>
+    <!-- BACK BUTTON -->
+    <a th:href="@{/delivery/orders}">
+        <button type="button">⬅ Back</button>
+    </a>
 
-<!-- ITEMS TABLE -->
-<table border="1">
+    <!-- TITLE -->
+    <h2>📦 Order Items</h2>
 
-<tr>
-    <th>Product</th>
-    <th>image</th>
-    <th>Quantity</th>
-    <th>Price</th>
-    <th>Total</th>
-</tr>
+    <!-- INFO -->
+    <div class="info">
+        <p><b>Order ID:</b> <span th:text="${order.id}"></span></p>
+        <p><b>Status:</b> <span th:text="${order.status}"></span></p>
+        <p><b>Client:</b> <span th:text="${order.fullName}"></span></p>
+    </div>
 
-<tr th:each="item : ${order.items}">
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
 
-    <td th:text="${item.product.name}"></td>
-      <td>
-        <img th:src="${item.product.img}"
-             alt="product image"
-             width="60"
-             height="60"/>
-    </td>
+            <tr>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
 
-    <td th:text="${item.quantity}"></td>
+            <tr th:each="item : ${order.items}">
 
-    <td th:text="${item.price}"></td>
+                <td th:text="${item.product.name}"></td>
 
-    <td th:text="${item.price * item.quantity}"></td>
+                <td>
+                    <img th:src="${item.product.img}" width="60" height="60"/>
+                </td>
 
-</tr>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.price}+'DZD'"></td>
+                <td th:text="${item.price * item.quantity}+'DZD'"></td>
 
-</table>
+            </tr>
 
-<br>
+        </table>
+    </div>
 
-<a href="/delivery/orders">⬅ Back</a>
+</div>
 
 </body>
 </html>

@@ -26,15 +26,11 @@ public class AuthController {
     public String login(@RequestParam String username,
                         @RequestParam String password,
                         HttpSession session) {
-
         User user = service.login(username, password);
-
         if (user == null) {
             return "login_managers";
         }
-
         session.setAttribute("user", user);
-
         // 🔥 التوجيه حسب الدور
         switch (user.getRole()) {
 
